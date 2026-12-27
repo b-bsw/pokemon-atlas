@@ -1,12 +1,4 @@
 .home {
-    --paper: #f7f7fb;
-    --ink: #201f38;
-    --muted: #645f78;
-    --action: #5846ba;
-    --action-text: white;
-    --field: white;
-    --line: #d9d8e4;
-    --tint: #e9e6fa;
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -15,17 +7,6 @@
     background: var(--paper);
     color: var(--ink);
     font-variant-numeric: tabular-nums;
-}
-
-:global(.dark) .home {
-    --paper: #15141f;
-    --ink: #f9f7ff;
-    --muted: #b8b6cb;
-    --action: #bbacff;
-    --action-text: #161329;
-    --field: #252439;
-    --line: #46445d;
-    --tint: #312c49;
 }
 
 .home ::selection {
@@ -142,7 +123,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: #ffe698;
+    background: var(--gold);
     color: #2e2203;
     border-radius: 16px;
     min-height: 296px;
@@ -150,7 +131,7 @@
 }
 
 .shortcuts a + a {
-    background: #d8ceff;
+    background: var(--lavender);
     color: #251846;
 }
 

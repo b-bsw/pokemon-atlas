@@ -1,15 +1,17 @@
+'use client'
+
 import Link from 'next/link'
+import { useTranslate } from '@/i18n/i18nContext'
 
 export default function NotFound() {
+    const { lang } = useTranslate()
     return (
-        <div className="flex h-screen flex-col items-center justify-center bg-zinc-50 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
-            <h2 className="text-5xl font-bold tracking-widest">404</h2>
-            <Link
-                href="/"
-                className="my-4 rounded-md border px-2 py-1 font-medium transition-all hover:bg-zinc-900 hover:text-zinc-50 dark:hover:bg-zinc-50 dark:hover:text-zinc-900"
-            >
-                Return Home
+        <main className="not-found">
+            <strong>404</strong>
+            <h1>{lang === 'th' ? 'ไม่พบหน้านี้' : 'Page not found'}</h1>
+            <Link href="/" className="action-link">
+                {lang === 'th' ? 'กลับหน้าแรก' : 'Return home'}
             </Link>
-        </div>
+        </main>
     )
 }

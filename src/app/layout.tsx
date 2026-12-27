@@ -26,7 +26,7 @@ export default function RootLayout({
     children,
 }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="th" suppressHydrationWarning>
             <body className={`${prompt.variable} antialiased`}>
                 <I18nProvider>
                     <Providers>
