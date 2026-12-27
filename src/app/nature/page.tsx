@@ -3,12 +3,12 @@ import PageBanner from '@/components/PageBanner'
 
 const Page = () => {
     return (
-        <div className="page-layout">
+        <main className="page-layout">
             <div className="page-panel max-w-5xl">
                 <PageBanner path="/nature" />
                 <TableNature />
             </div>
-        </div>
+        </main>
     )
 }
 

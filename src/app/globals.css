@@ -289,36 +289,6 @@ button:enabled {
 .page-layout input::placeholder {
     color: var(--muted);
 }
-.atlas-table,
-.atlas-type-card {
-    padding: 0;
-    background: var(--field);
-    border: 1px solid var(--line);
-    box-shadow: none;
-    border-radius: 16px;
-}
-.atlas-type-card {
-    padding: 18px;
-}
-.atlas-table-heading {
-    height: 48px;
-    color: var(--muted);
-    background: var(--tint);
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-.atlas-table-cell {
-    padding-block: 14px;
-    color: var(--ink);
-    font-size: 0.9375rem;
-    font-weight: 400;
-}
-.atlas-table-row + .atlas-table-row .atlas-table-cell {
-    border-top: 1px solid var(--line);
-}
-.atlas-table-row.cursor-pointer:hover {
-    background-color: var(--paper);
-}
 .atlas-pagination {
     overflow: hidden;
     background: var(--field);
@@ -381,11 +351,6 @@ button:enabled {
     }
     .page-banner p {
         font-size: 0.875rem;
-    }
-    .atlas-table-cell,
-    .atlas-table-heading {
-        padding-inline: 10px;
-        font-size: 0.8125rem;
     }
 }
 
