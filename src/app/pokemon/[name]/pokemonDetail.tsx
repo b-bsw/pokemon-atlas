@@ -11,7 +11,10 @@ import MoveList from '@/components/MoveList'
 import TypeLabel from '@/components/TypeLabel'
 import { useTranslate } from '@/i18n/i18nContext'
 import { listQuery } from '../listQuery'
+import translations from '@/i18n/effects/abilities.th.json'
 import styles from './detail.module.css'
+
+const thaiAbilities: Record<string, string> = translations
 
 type AbilityDetail = {
     name: string
@@ -403,6 +406,7 @@ function Abilities({ abilities }: { abilities: PokemonData['abilities'] }) {
                             .toUpperCase()}
                     </p>
                     <Description
+                        thai={thaiAbilities[selected.name]}
                         effect={effect?.short_effect || effect?.effect}
                         flavor={flavor?.flavor_text}
                     />
