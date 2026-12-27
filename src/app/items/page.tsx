@@ -231,7 +231,6 @@ export default function Items() {
                                                             width={40}
                                                             height={40}
                                                             className="object-contain"
-                                                            unoptimized
                                                         />
                                                     </div>
                                                 ) : (
@@ -305,7 +304,6 @@ export default function Items() {
                                                         width={48}
                                                         height={48}
                                                         className="object-contain"
-                                                        unoptimized
                                                     />
                                                 </div>
                                             ) : (

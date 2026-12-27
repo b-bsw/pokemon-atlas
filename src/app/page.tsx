@@ -7,25 +7,13 @@ import { useRouter } from 'next/navigation'
 import { ArrowRight, Search } from 'lucide-react'
 import { useTranslate } from '@/i18n/i18nContext'
 import { items } from '@/utils/itemIconList'
+import pikachu from './artwork/pikachu.svg'
+import gengar from './artwork/gengar.svg'
 import styles from './home.module.css'
 
-const artwork =
-    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world'
 const shortcuts = [
-    {
-        path: '/pokemon',
-        label: 'home.pokedex',
-        sprite: 25,
-        width: 135,
-        height: 169,
-    },
-    {
-        path: '/calculate',
-        label: 'home.calculator',
-        sprite: 94,
-        width: 289,
-        height: 337,
-    },
+    { path: '/pokemon', label: 'home.pokedex', sprite: pikachu },
+    { path: '/calculate', label: 'home.calculator', sprite: gengar },
 ]
 const tools = items.filter(
     (item) => !shortcuts.some((shortcut) => shortcut.path === item.path)
@@ -90,21 +78,13 @@ export default function Home() {
                 </div>
                 <nav aria-label={t('home.tools')}>
                     <div className={styles.shortcuts}>
-                        {shortcuts.map(
-                            ({ path, label, sprite, width, height }) => (
-                                <Link key={path} href={path} prefetch={false}>
-                                    <Image
-                                        src={`${artwork}/${sprite}.svg`}
-                                        alt=""
-                                        loading="eager"
-                                        width={width}
-                                        height={height}
-                                    />
-                                    <span>{t(label)}</span>
-                                    <ArrowRight size={26} aria-hidden="true" />
-                                </Link>
-                            )
-                        )}
+                        {shortcuts.map(({ path, label, sprite }) => (
+                            <Link key={path} href={path} prefetch={false}>
+                                <Image src={sprite} alt="" loading="eager" />
+                                <span>{t(label)}</span>
+                                <ArrowRight size={26} aria-hidden="true" />
+                            </Link>
+                        ))}
                     </div>
                     <div className={styles.tools}>
                         {tools.map(({ path, icon: Icon, nameTrans }) => (

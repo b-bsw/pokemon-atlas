@@ -768,6 +768,7 @@ export default function PokemonDetail({
                                             src={pokemonImage}
                                             alt={pokemonData.name}
                                             fill
+                                            sizes="(min-width: 768px) 192px, 160px"
                                             className="object-contain drop-shadow-2xl"
                                             priority
                                         />
@@ -865,6 +866,7 @@ export default function PokemonDetail({
                                                                             member.name
                                                                         }
                                                                         fill
+                                                                        sizes="80px"
                                                                         className="object-contain"
                                                                     />
                                                                 </div>
