@@ -36,6 +36,7 @@
 .chart td {
     width: 22%;
 }
+.natures td > span,
 .chart td > span:first-child,
 .natures {
     display: none;
@@ -58,7 +59,7 @@
     color: var(--muted);
     font-size: 0.875rem;
 }
-@media (max-width: 880px) {
+@container content (max-width: 55rem) {
     .natures {
         display: table;
     }
@@ -114,5 +115,31 @@
     }
     .chart tr + tr {
         border-top: 1px solid var(--line);
+    }
+}
+
+@container content (max-width: 19.9rem) {
+    .natures, .natures tbody, .natures tr, .natures tbody th, .natures td {
+        display: block;
+    }
+    .natures thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .natures tbody th {
+        background: var(--tint);
+    }
+    .natures td > span {
+        display: inline;
+        color: var(--muted);
+    }
+    .chart tbody td {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .chart, .natures {
+        overflow-wrap: anywhere;
     }
 }

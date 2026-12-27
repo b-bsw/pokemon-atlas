@@ -3,6 +3,7 @@
     justify-content: flex-end;
 }
 .actions button {
+    min-height: 44px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -108,12 +109,12 @@
     gap: 10px 16px;
     flex-wrap: wrap;
 }
-@media (max-width: 880px) {
+@container content (max-width: 55rem) {
     .picker {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
-@media (max-width: 680px) {
+@container content (max-width: 42.5rem) {
     .actions {
         position: absolute;
         right: 16px;
@@ -145,7 +146,7 @@
         padding: 14px;
     }
 }
-@media (max-width: 410px) {
+@container content (max-width: 25.625rem) {
     .picker button {
         padding: 4px;
     }
@@ -154,7 +155,7 @@
         gap: 3px;
     }
 }
-@media (max-width: 365px) {
+@container content (max-width: 22.8125rem) {
     .picker button > span {
         flex-direction: column;
         width: 100%;
@@ -162,5 +163,18 @@
     .actions {
         position: static;
         justify-content: start;
+    }
+}
+
+@container content (max-width: 19.9rem) {
+    .picker {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .picker button > span {
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+    .group {
+        flex-wrap: wrap;
     }
 }

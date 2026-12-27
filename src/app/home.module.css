@@ -97,6 +97,7 @@
 }
 
 .examples a {
+    min-width: 44px;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -152,6 +153,7 @@
 }
 
 .shortcuts span {
+    overflow-wrap: anywhere;
     font-size: 1.875rem;
     line-height: 1.2;
     font-weight: 600;
@@ -215,7 +217,7 @@
     }
 }
 
-@media (max-width: 950px) {
+@container content (max-width: 59.375rem) {
     .heading {
         display: block;
         margin-bottom: 14px;
@@ -232,7 +234,7 @@
     }
 }
 
-@media (max-width: 680px) {
+@container content (max-width: 42.5rem) {
     .home {
         min-height: calc(100svh - 68px);
         padding: 32px 18px 16px;
@@ -295,7 +297,7 @@
     }
 }
 
-@media (max-width: 360px) {
+@container content (max-width: 22.5rem) {
     .home {
         padding-inline: 14px;
     }
@@ -307,5 +309,20 @@
     }
     .home footer span + span {
         display: none;
+    }
+}
+
+@container content (max-width: 19.9rem) {
+    .shortcuts, .tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .shortcuts a {
+        padding-top: 132px;
+    }
+    .shortcuts img {
+        height: 112px;
+    }
+    .heading h1, .tools a {
+        overflow-wrap: anywhere;
     }
 }

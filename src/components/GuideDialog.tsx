@@ -34,6 +34,7 @@ export default function GuideDialog({
             size="lg"
             classNames={{
                 base: 'guide-dialog',
+                closeButton: 'guide-close',
                 header: 'guide-title',
                 body: 'guide-body',
                 footer: 'guide-footer',

@@ -58,7 +58,11 @@ button:enabled {
     color: var(--action-text);
 }
 
+.app-content {
+    container: content / inline-size;
+}
 .site-header {
+    container: header / inline-size;
     position: relative;
     z-index: 50;
     height: 76px;
@@ -77,6 +81,7 @@ button:enabled {
 }
 .brand {
     display: inline-flex;
+    min-height: 44px;
     align-items: center;
     gap: 10px;
     font-size: 1.125rem;
@@ -114,7 +119,7 @@ button:enabled {
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 42px;
+    min-height: 44px;
     padding: 0 12px;
     font-size: 0.875rem;
     font-weight: 500;
@@ -137,8 +142,8 @@ button:enabled {
     border-radius: 11px;
 }
 .language-switch button {
-    min-width: 32px;
-    min-height: 32px;
+    min-width: 44px;
+    min-height: 44px;
     font-weight: 600;
     font-size: 0.75rem;
     border-radius: 8px;
@@ -151,8 +156,8 @@ button:enabled {
 .icon-action {
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border: 1px solid var(--line);
     border-radius: 11px;
 }
@@ -160,7 +165,7 @@ button:enabled {
 .mobile-nav {
     display: none;
 }
-@media (max-width: 1250px) {
+@container header (max-width: 78.125rem) {
     .nav-link {
         padding-inline: 9px;
         font-size: 0.8125rem;
@@ -169,7 +174,7 @@ button:enabled {
         display: none;
     }
 }
-@media (max-width: 980px) {
+@container header (max-width: 61.25rem) {
     .desktop-nav {
         display: none;
     }
@@ -195,6 +200,8 @@ button:enabled {
     .site-header {
         height: 68px;
     }
+}
+@container header (max-width: 42.5rem) {
     .site-header-inner {
         padding: 0 16px;
         gap: 6px;
@@ -210,9 +217,13 @@ button:enabled {
         gap: 6px;
     }
 }
-@media (max-width: 360px) {
+@container header (max-width: 22.5rem) {
     .site-header-inner {
-        padding: 0 10px;
+        padding: 0 8px;
+        gap: 4px;
+    }
+    .header-actions {
+        gap: 2px;
     }
     .brand {
         font-size: 0.875rem;
@@ -231,6 +242,19 @@ button:enabled {
     }
 }
 
+@container header (max-width: 19.9rem) {
+    .brand strong {
+        display: none;
+    }
+    .brand {
+        min-width: 44px;
+    }
+    .mobile-nav {
+        grid-template-columns: 1fr;
+        max-height: calc(100dvh - 68px);
+        overflow-y: auto;
+    }
+}
 .page-layout {
     width: 100%;
     flex: 1;
@@ -281,6 +305,10 @@ button:enabled {
 }
 .page-layout [data-slot="input-wrapper"] input:focus-visible {
     outline: none;
+}
+.page-layout [data-slot="clear-button"] {
+    min-width: 44px;
+    min-height: 44px;
 }
 .page-layout input {
     font-size: 1rem;
@@ -346,6 +374,7 @@ button:enabled {
     color: var(--action);
 }
 .action-link {
+    min-height: 44px;
     padding: 12px 20px;
     border-radius: 12px;
     color: var(--action-text);
@@ -355,7 +384,7 @@ button:enabled {
 .action-link:hover {
     background: var(--ink);
 }
-@media (max-width: 680px) {
+@container content (max-width: 42.5rem) {
     .page-layout {
         padding: 28px 16px 48px;
     }
@@ -476,11 +505,16 @@ button:enabled {
     background: var(--field);
     color: var(--ink);
 }
+.guide-dialog .guide-close {
+    min-width: 44px;
+    min-height: 44px;
+}
 .guide-title {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding-right: 44px;
+    overflow-wrap: anywhere;
+    padding-right: 54px;
     font-size: 1.375rem;
     text-transform: capitalize;
 }
@@ -501,6 +535,7 @@ button:enabled {
     line-height: 1.6;
 }
 .guide-facts {
+    overflow-wrap: anywhere;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     background: var(--paper);

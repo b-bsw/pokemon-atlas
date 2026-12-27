@@ -89,8 +89,22 @@ export default function TableNature() {
                                 </td>
                             ) : (
                                 <>
-                                    <td>{t(stats[up])}</td>
-                                    <td>{t(stats[down])}</td>
+                                    <td>
+                                        <span aria-hidden="true">
+                                            {lang === 'th'
+                                                ? 'เพิ่ม'
+                                                : 'Increases'}{' '}
+                                        </span>
+                                        {t(stats[up])}
+                                    </td>
+                                    <td>
+                                        <span aria-hidden="true">
+                                            {lang === 'th'
+                                                ? 'ลด'
+                                                : 'Decreases'}{' '}
+                                        </span>
+                                        {t(stats[down])}
+                                    </td>
                                 </>
                             )}
                         </tr>
