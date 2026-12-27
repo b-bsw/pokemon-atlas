@@ -289,22 +289,47 @@ button:enabled {
 .page-layout input::placeholder {
     color: var(--muted);
 }
+.guide-results {
+    scroll-margin-top: 16px;
+    border-radius: 16px;
+}
 .atlas-pagination {
-    overflow: hidden;
+    align-self: center;
+    max-width: 100%;
+}
+.atlas-pagination ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     background: var(--field);
     border: 1px solid var(--line);
     border-radius: 12px;
-    box-shadow: none;
 }
-.atlas-pagination-item {
-    color: var(--ink);
-    background: transparent;
+.atlas-pagination button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px;
+    border-radius: 10px;
+    font-size: 0.875rem;
     font-weight: 500;
 }
-.atlas-pagination-current {
+.atlas-pagination button:disabled {
+    color: var(--muted);
+}
+.atlas-pagination button:enabled:not([aria-current]):hover {
+    background: var(--tint);
+}
+.atlas-pagination button[aria-current='page'] {
     color: var(--action-text);
     background: var(--action);
     font-weight: 600;
+}
+@media (max-width: 360px) {
+    .atlas-pagination ul:has(li:nth-child(7)) .neighbor {
+        display: none;
+    }
 }
 .not-found {
     display: grid;

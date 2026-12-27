@@ -86,32 +86,35 @@ export default function Pokemon() {
                 ) : visible.length === 0 ? (
                     <p role="status">{t('pokemonNotFound')}</p>
                 ) : (
-                    <ul className={styles.list}>
-                        {visible.map((entry) => (
-                            <li key={entry.name}>
-                                <Link
-                                    href={`/pokemon/${entry.name}${filters}`}
-                                    prefetch={false}
-                                >
-                                    <Portrait id={entry.id} />
-                                    <span>{entry.name.replace(/-/g, ' ')}</span>
-                                    <small>
-                                        #{String(entry.id).padStart(4, '0')}
-                                    </small>
-                                    <ChevronRight
-                                        size={18}
-                                        aria-hidden="true"
-                                    />
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                    <GuidePagination
+                        page={page}
+                        total={pages}
+                        onChange={(value) => updateList(search, value)}
+                    >
+                        <ul className={styles.list}>
+                            {visible.map((entry) => (
+                                <li key={entry.name}>
+                                    <Link
+                                        href={`/pokemon/${entry.name}${filters}`}
+                                        prefetch={false}
+                                    >
+                                        <Portrait id={entry.id} />
+                                        <span>
+                                            {entry.name.replace(/-/g, ' ')}
+                                        </span>
+                                        <small>
+                                            #{String(entry.id).padStart(4, '0')}
+                                        </small>
+                                        <ChevronRight
+                                            size={18}
+                                            aria-hidden="true"
+                                        />
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </GuidePagination>
                 )}
-                <GuidePagination
-                    page={page}
-                    total={pages}
-                    onChange={(value) => updateList(search, value)}
-                />
             </div>
         </main>
     )

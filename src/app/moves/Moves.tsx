@@ -58,13 +58,14 @@ export default function Moves() {
                 ) : !visible.length ? (
                     <p role="status">{t('noMoves')}</p>
                 ) : (
-                    <MoveList moves={visible} />
+                    <GuidePagination
+                        page={page}
+                        total={pages}
+                        onChange={(page) => updateList(query, page)}
+                    >
+                        <MoveList moves={visible} />
+                    </GuidePagination>
                 )}
-                <GuidePagination
-                    page={page}
-                    total={pages}
-                    onChange={(page) => updateList(query, page)}
-                />
             </div>
         </main>
     )
