@@ -123,5 +123,13 @@
     "stat.defense": "Defense",
     "stat.spAtk": "Sp. Atk",
     "stat.spDef": "Sp. Def",
-    "stat.speed": "Speed"
+    "stat.speed": "Speed",
+    "loading": "Loading…",
+    "retry": "Loading failed. Try again",
+    "flingPower": "Fling power",
+    "attributes": "Attributes",
+    "heldByPokemon": "Held by Pokémon",
+    "physical": "Physical",
+    "special": "Special",
+    "status": "Status"
 }

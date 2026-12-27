@@ -127,5 +127,10 @@
     "stat.defense": "ป้องกัน",
     "stat.spAtk": "โจมตีพิเศษ",
     "stat.spDef": "ป้องกันพิเศษ",
-    "stat.speed": "ความเร็ว"
+    "stat.speed": "ความเร็ว",
+    "loading": "กำลังโหลด…",
+    "retry": "โหลดไม่สำเร็จ ลองอีกครั้ง",
+    "flingPower": "พลังเมื่อขว้าง",
+    "attributes": "คุณสมบัติ",
+    "heldByPokemon": "โปเกมอนที่ถือไอเทมนี้"
 }
