@@ -33,6 +33,7 @@ bun run dev
 | `bun run build` | สร้างแอปสำหรับใช้งานจริง |
 | `bun run start` | เปิดเซิร์ฟเวอร์หลังจาก build แล้ว |
 | `bunx tsc --noEmit` | ตรวจสอบ TypeScript |
+| `node scripts/sync-items.mjs` | อัปเดตดัชนีค้นหาไอเทมจาก PokéAPI ก่อนเผยแพร่เมื่อข้อมูลเปลี่ยน |
 | `bun run format` | จัดรูปแบบไฟล์ด้วย Prettier |
 
 ## เทคโนโลยีและแหล่งข้อมูล

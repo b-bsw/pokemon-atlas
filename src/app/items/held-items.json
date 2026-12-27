@@ -1,0 +1,362 @@
+[
+    {
+        "name": "ability-shield",
+        "effect": "An item to be held by a Pokémon. This cute and rather unique-looking shield protects the holder from having its Ability changed by others.",
+        "sprite": "ability-shield.png"
+    },
+    {
+        "name": "absorb-bulb",
+        "effect": "Held: Raises the holder’s Special Attack by one stage when it takes Water-type damage.",
+        "sprite": "absorb-bulb.png"
+    },
+    {
+        "name": "adrenaline-orb",
+        "effect": "Makes wild Pokémon more likely to summon allies.  Held: increases the holder’s Speed by one stage when affected by Intimidate.",
+        "sprite": "adrenaline-orb.png"
+    },
+    {
+        "name": "air-balloon",
+        "effect": "Held: Grants immunity to Ground-type moves, Spikes, and Toxic Spikes. Consumed when the holder takes damage from a move.",
+        "sprite": "air-balloon.png"
+    },
+    {
+        "name": "assault-vest",
+        "effect": "Raises the holder’s Special Defense to 1.5×.  Prevents the holder from selecting a status move.",
+        "sprite": "assault-vest.png"
+    },
+    {
+        "name": "big-root",
+        "effect": "Held: Increases HP recovered from draining moves, Ingrain, and Aqua Ring by 3/10 (30%).",
+        "sprite": "big-root.png"
+    },
+    {
+        "name": "binding-band",
+        "effect": "Held: Doubles the per-turn damage of multi-turn trapping moves.",
+        "sprite": "binding-band.png"
+    },
+    {
+        "name": "black-sludge",
+        "effect": "Held: Poison-type holder recovers 1/16 (6.25%) max HP each turn. Non-Poison-Types take 1/8 (12.5%) max HP damage.",
+        "sprite": "black-sludge.png"
+    },
+    {
+        "name": "blunder-policy",
+        "effect": "Raises Speed sharply when a Pokémon misses with a move because of accuracy.",
+        "sprite": "blunder-policy.png"
+    },
+    {
+        "name": "booster-energy",
+        "effect": "An item to be held by Pokémon with certain Abilities. The energy that fills this capsule boosts the strength of the Pokémon.",
+        "sprite": "booster-energy.png"
+    },
+    {
+        "name": "bright-powder",
+        "effect": "Held: Increases the holder’s evasion by 1/9 (11 1/9%).",
+        "sprite": "bright-powder.png"
+    },
+    {
+        "name": "cell-battery",
+        "effect": "Held: Raises the holder’s Attack by one stage when it takes Electric-type damage.",
+        "sprite": "cell-battery.png"
+    },
+    {
+        "name": "clear-amulet",
+        "effect": "An item to be held by a Pokémon. This clear, sparkling amulet protects the holder from having its stats lowered by moves used against it or by other Pokémon’s Abilities.",
+        "sprite": "clear-amulet.png"
+    },
+    {
+        "name": "cornerstone-mask",
+        "effect": "An item to be held by Ogerpon. This carved wooden mask is adorned with crystals and allows Ogerpon to wield the Rock type during battle.",
+        "sprite": "cornerstone-mask.png"
+    },
+    {
+        "name": "covert-cloak",
+        "effect": "An item to be held by a Pokémon. This hooded cloak conceals the holder, tricking the eyes of its enemies and protecting it from the additional effects of moves.",
+        "sprite": "covert-cloak.png"
+    },
+    {
+        "name": "damp-rock",
+        "effect": "Held: Rain Dance by the holder lasts 8 rounds instead of 5.",
+        "sprite": "damp-rock.png"
+    },
+    {
+        "name": "destiny-knot",
+        "effect": "Held: Infatuates opposing Pokémon when holder is inflicted with infatuation.",
+        "sprite": "destiny-knot.png"
+    },
+    {
+        "name": "eject-button",
+        "effect": "Held: When the holder takes damage from a move, it switches out for a party Pokémon of the Trainer’s choice.",
+        "sprite": "eject-button.png"
+    },
+    {
+        "name": "eject-pack",
+        "effect": "An item to be held by a Pokémon. When the holder’s stats are lowered, it will be switched out of battle.",
+        "sprite": "eject-pack.png"
+    },
+    {
+        "name": "electric-seed",
+        "effect": "Held: Consumed on Electric Terrain and raises the holder’s Defense by one stage.",
+        "sprite": "electric-seed.png"
+    },
+    {
+        "name": "eviolite",
+        "effect": "Held: Holder has 1.5× Defense and Special Defense, as long as it’s not fully evolved.",
+        "sprite": "eviolite.png"
+    },
+    {
+        "name": "expert-belt",
+        "effect": "Held: Holder’s Super Effective moves do 20% extra damage.",
+        "sprite": "expert-belt.png"
+    },
+    {
+        "name": "fairy-feather",
+        "effect": "An item to be held by a Pokémon. This feather, which gleams faintly when hit by light, boosts the power of the holder’s Fairy-type moves.",
+        "sprite": "fairy-feather.png"
+    },
+    {
+        "name": "float-stone",
+        "effect": "Held: Holder has 0.5× weight.",
+        "sprite": "float-stone.png"
+    },
+    {
+        "name": "focus-band",
+        "effect": "Held: Holder has 10% chance to survive attacks or self-inflicted damage at 1 HP.",
+        "sprite": "focus-band.png"
+    },
+    {
+        "name": "focus-sash",
+        "effect": "Held: Holder survives any single-hit attack at 1 HP if at max HP, then the item is consumed.",
+        "sprite": "focus-sash.png"
+    },
+    {
+        "name": "grassy-seed",
+        "effect": "Held: Consumed on Grassy Terrain and raises the holder’s Defense by one stage.",
+        "sprite": "grassy-seed.png"
+    },
+    {
+        "name": "grip-claw",
+        "effect": "Held: Holder’s multi-turn trapping moves last 5 turns.",
+        "sprite": "grip-claw.png"
+    },
+    {
+        "name": "hearthflame-mask",
+        "effect": "An item to be held by Ogerpon. This carved wooden mask is adorned with crystals and allows Ogerpon to wield the Fire type during battle.",
+        "sprite": "hearthflame-mask.png"
+    },
+    {
+        "name": "heat-rock",
+        "effect": "Held: Sunny Day by the holder lasts 8 rounds instead of 5.",
+        "sprite": "heat-rock.png"
+    },
+    {
+        "name": "heavy-duty-boots",
+        "effect": "These boots prevent the effects of traps set on the battlefield.",
+        "sprite": "heavy-duty-boots.png"
+    },
+    {
+        "name": "icy-rock",
+        "effect": "Held: Hail by the holder lasts 8 rounds instead of 5.",
+        "sprite": "icy-rock.png"
+    },
+    {
+        "name": "kings-rock",
+        "effect": "Held: Damaging moves gain a 10% chance to make their target flinch. Traded on a Poliwhirl: Holder evolves into Politoed. Traded on a Slowpoke: Holder evolves into Slowking.",
+        "sprite": "kings-rock.png"
+    },
+    {
+        "name": "lax-incense",
+        "effect": "Held: Holder’s evasion is increased by 5%. Breeding: Wobbuffet begets a Wynaut Egg.",
+        "sprite": "lax-incense.png"
+    },
+    {
+        "name": "leftovers",
+        "effect": "Held: Restores 1/16 (6.25%) holder’s max HP at the end of each turn.",
+        "sprite": "leftovers.png"
+    },
+    {
+        "name": "life-orb",
+        "effect": "Held: Holder’s moves inflict 30% extra damage, but cost 10% max HP.",
+        "sprite": "life-orb.png"
+    },
+    {
+        "name": "light-clay",
+        "effect": "Held: Light Screen and Reflect used by the holder last 8 rounds instead of 5.",
+        "sprite": "light-clay.png"
+    },
+    {
+        "name": "loaded-dice",
+        "effect": "An item to be held by a Pokémon. This loaded dice always rolls a good number, and holding one can ensure that the holder’s multistrike moves hit more times.",
+        "sprite": "loaded-dice.png"
+    },
+    {
+        "name": "luminous-moss",
+        "effect": "Held: If the holder is hit by a damaging Water move, raises its Special Defense by one stage.",
+        "sprite": "luminous-moss.png"
+    },
+    {
+        "name": "mental-herb",
+        "effect": "Held: Consumed to cure infatuation. Gen V: Also removes Taunt, Encore, Torment, Disable, and Cursed Body.",
+        "sprite": "mental-herb.png"
+    },
+    {
+        "name": "metronome",
+        "effect": "Held: Consectutive uses of the same attack have a cumulative damage boost of 10%. Maximum 100% boost.",
+        "sprite": "metronome.png"
+    },
+    {
+        "name": "mirror-herb",
+        "effect": "An item to be held by a Pokémon. This herb will allow the holder to mirror an opponent’s stat increases to boost its own stats—but only once.",
+        "sprite": "mirror-herb.png"
+    },
+    {
+        "name": "misty-seed",
+        "effect": "Held: Consumed on Misty Terrain and raises the holder’s Special Defense by one stage.",
+        "sprite": "misty-seed.png"
+    },
+    {
+        "name": "muscle-band",
+        "effect": "Held: Boosts the damage of physical moves used by the holder by 10%.",
+        "sprite": "muscle-band.png"
+    },
+    {
+        "name": "pass-orb",
+        "effect": "Activates Pass Powers.",
+        "sprite": "pass-orb.png"
+    },
+    {
+        "name": "power-herb",
+        "effect": "Held: Both turns of a two-turn charge move happen at once. Consumed upon use.",
+        "sprite": "power-herb.png"
+    },
+    {
+        "name": "protective-pads",
+        "effect": "Held: Prevents side effects of contact moves used on the holder.",
+        "sprite": "protective-pads.png"
+    },
+    {
+        "name": "psychic-seed",
+        "effect": "Held: Consumed on Psychic Terrain and raises the holder’s Special Defense by one stage.",
+        "sprite": "psychic-seed.png"
+    },
+    {
+        "name": "punching-glove",
+        "effect": "An item to be held by a Pokémon. This protective glove boosts the power of the holder’s punching moves and prevents direct contact with targets.",
+        "sprite": "punching-glove.png"
+    },
+    {
+        "name": "quick-claw",
+        "effect": "Held: Holder has a 3/16 (18.75%) chance to move first.",
+        "sprite": "quick-claw.png"
+    },
+    {
+        "name": "razor-claw",
+        "effect": "Held: Raises the holder’s critical hit ratio by one stage. Held by a Sneasel while levelling up at night: Holder evolves into Weavile.",
+        "sprite": "razor-claw.png"
+    },
+    {
+        "name": "razor-fang",
+        "effect": "Held: Damaging moves gain a 10% chance to make their target flinch. Held by a Gligar while levelling up: Holder evolves into Gliscor.",
+        "sprite": "razor-fang.png"
+    },
+    {
+        "name": "red-card",
+        "effect": "Held: When the holder takes damage from a move, the opponent switches out for another random party Pokémon. Consumed after use.",
+        "sprite": "red-card.png"
+    },
+    {
+        "name": "ring-target",
+        "effect": "Held: Negates the holder’s type immunities. Ability immunities are not removed.",
+        "sprite": "ring-target.png"
+    },
+    {
+        "name": "rocky-helmet",
+        "effect": "Held: When the holder is hit by a contact move, the attacking Pokémon takes 1/6 its max HP in damage.",
+        "sprite": "rocky-helmet.png"
+    },
+    {
+        "name": "room-service",
+        "effect": "An item to be held by a Pokémon. Lowers Speed when Trick Room takes effect.",
+        "sprite": "room-service.png"
+    },
+    {
+        "name": "safety-goggles",
+        "effect": "Held: Prevents damage from powder moves and the damage from Hail and Sandstorm.",
+        "sprite": "safety-goggles.png"
+    },
+    {
+        "name": "scope-lens",
+        "effect": "Held: Raises the holder’s critical hit ratio by one stage.",
+        "sprite": "scope-lens.png"
+    },
+    {
+        "name": "shed-shell",
+        "effect": "Held: Holder can bypass all trapping effects and switch out. Multi-turn moves still cannot be switched out of.",
+        "sprite": "shed-shell.png"
+    },
+    {
+        "name": "shell-bell",
+        "effect": "Held: Holder receives 1/8 of the damage it deals when attacking.",
+        "sprite": "shell-bell.png"
+    },
+    {
+        "name": "smoke-ball",
+        "effect": "Held: Allows the Holder to escape from any wild battle.",
+        "sprite": "smoke-ball.png"
+    },
+    {
+        "name": "smooth-rock",
+        "effect": "Held: Sandstorm by the holder lasts 8 rounds instead of 5.",
+        "sprite": "smooth-rock.png"
+    },
+    {
+        "name": "snowball",
+        "effect": "Held: If the holder is hit by a damaging Ice move, raises its Attack by one stage.",
+        "sprite": "snowball.png"
+    },
+    {
+        "name": "terrain-extender",
+        "effect": "Held: Extends the holder’s Terrain effects to 8 turns.",
+        "sprite": "terrain-extender.png"
+    },
+    {
+        "name": "throat-spray",
+        "effect": "Raises Sp. Atk when a Pokémon uses a sound-based move.",
+        "sprite": "throat-spray.png"
+    },
+    {
+        "name": "utility-umbrella",
+        "effect": "An item to be held by a Pokémon. This sturdy umbrella protects the holder from the effects of rain and harsh sunlight.",
+        "sprite": "utility-umbrella.png"
+    },
+    {
+        "name": "weakness-policy",
+        "effect": "Held: When the holder is hit by a super effective move, its Attack and Special Attack raise by two stages.",
+        "sprite": "weakness-policy.png"
+    },
+    {
+        "name": "wellspring-mask",
+        "effect": "An item to be held by Ogerpon. This carved wooden mask is adorned with crystals and allows Ogerpon to wield the Water type during battle.",
+        "sprite": "wellspring-mask.png"
+    },
+    {
+        "name": "white-herb",
+        "effect": "Held: Resets all lowered stats to normal at end of turn. Consumed after use.",
+        "sprite": "white-herb.png"
+    },
+    {
+        "name": "wide-lens",
+        "effect": "Held: Provides a 1/10 (10%) boost in accuracy to the holder.",
+        "sprite": "wide-lens.png"
+    },
+    {
+        "name": "wise-glasses",
+        "effect": "Held: Boosts the damage of special moves used by the holder by 1/10 (10%).",
+        "sprite": "wise-glasses.png"
+    },
+    {
+        "name": "zoom-lens",
+        "effect": "Held: Provides a 1/5 (20%) boost in accuracy if the holder moves after the target.",
+        "sprite": "zoom-lens.png"
+    }
+]

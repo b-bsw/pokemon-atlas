@@ -10,12 +10,15 @@ import GuideDialog, {
     Description,
     PokemonNames,
 } from '@/components/GuideDialog'
+import index from './held-items.json'
 
 type Entry = { name: string; url: string }
+type Summary = { name: string; effect: string; sprite: string | null }
+const indexed = new Map<string, Summary>(index.map((item) => [item.name, item]))
+const api = 'https://pokeapi.co/api/v2/'
 
 type ItemDetail = {
     name: string
-    cost: number
     fling_power: number | null
     category: { name: string }
     attributes: { name: string }[]
@@ -31,14 +34,20 @@ type ItemDetail = {
 
 function effectOf(item: ItemDetail) {
     const entry = item.effect_entries.find((e) => e.language.name === 'en')
-    return entry?.short_effect || entry?.effect
+    return (
+        entry?.short_effect ||
+        entry?.effect ||
+        item.flavor_text_entries
+            .find((e) => e.language.name === 'en')
+            ?.text.replace(/\s+/g, ' ') ||
+        ''
+    )
 }
 
-function Sprite({ item }: { item: ItemDetail }) {
-    const sprite = item.sprites.default
+function Sprite({ sprite }: { sprite: string | null }) {
     return sprite ? (
         <Image
-            src={sprite}
+            src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${sprite}`}
             alt=""
             width={44}
             height={44}
@@ -62,68 +71,74 @@ async function read<T>(url: string, signal?: AbortSignal): Promise<T> {
 export default function Items() {
     const { t } = useTranslate()
     const [query, setQuery] = useState('')
-    const [entries, setEntries] = useState<Entry[]>([])
-    const [details, setDetails] = useState<Record<string, ItemDetail | null>>(
-        {}
-    )
-    const [selected, setSelected] = useState<ItemDetail | null>(null)
+    const [entries, setEntries] = useState<Summary[]>(index)
+    const [details, setDetails] = useState<Record<string, ItemDetail>>({})
+    const [active, setActive] = useState<Summary | null>(null)
     const [failed, setFailed] = useState(false)
     const [attempt, setAttempt] = useState(0)
+    const [detailFailed, setDetailFailed] = useState(false)
+    const [detailAttempt, setDetailAttempt] = useState(0)
+    const selected = active && details[active.name]
 
+    // Verify membership in one request. Fetch new entries only if the live
+    // category has grown since the last index refresh.
     useEffect(() => {
         const controller = new AbortController()
         const { signal } = controller
-        async function load() {
+        async function checkCategory() {
             const { items } = await read<{ items: Entry[] }>(
-                'https://pokeapi.co/api/v2/item-category/held-items',
+                api + 'item-category/held-items',
                 signal
             )
-            items.sort((a, b) => a.name.localeCompare(b.name))
-            setEntries(items)
-            // Keep effect search across the full list without firing every request at once.
-            const batchSize = 8
-            for (
-                let i = 0;
-                i < items.length && !signal.aborted;
-                i += batchSize
-            ) {
-                const batch = await Promise.all(
-                    items
-                        .slice(i, i + batchSize)
-                        .map(
-                            async (entry) =>
-                                [
-                                    entry.name,
-                                    await read<ItemDetail>(
-                                        entry.url,
-                                        signal
-                                    ).catch(() => null),
-                                ] as const
-                        )
+            const additions = items.filter((item) => !indexed.has(item.name))
+            const summaries = new Map(indexed)
+            let incomplete = false
+            for (const entry of additions) {
+                if (signal.aborted) return
+                const detail = await read<ItemDetail>(entry.url, signal).catch(
+                    () => null
                 )
-                if (!signal.aborted)
-                    setDetails((prev) => ({
-                        ...prev,
-                        ...Object.fromEntries(batch),
-                    }))
+                if (!detail) incomplete = true
+                summaries.set(entry.name, {
+                    name: entry.name,
+                    effect: detail ? effectOf(detail) : '',
+                    sprite: detail?.sprites.default?.split('/').pop() ?? null,
+                })
+            }
+            if (!signal.aborted) {
+                setEntries(
+                    items
+                        .map((item) => summaries.get(item.name)!)
+                        .sort((a, b) => a.name.localeCompare(b.name))
+                )
+                setFailed(incomplete)
             }
         }
-        load().catch(() => {
+        checkCategory().catch(() => {
             if (!signal.aborted) setFailed(true)
         })
         return () => controller.abort()
     }, [attempt])
 
+    useEffect(() => {
+        if (!active || selected) return
+        const controller = new AbortController()
+        read<ItemDetail>(api + 'item/' + active.name, controller.signal)
+            .then((detail) =>
+                setDetails((prev) => ({ ...prev, [active.name]: detail }))
+            )
+            .catch(() => {
+                if (!controller.signal.aborted) setDetailFailed(true)
+            })
+        return () => controller.abort()
+    }, [active, selected, detailAttempt])
+
     const term = query.trim().toLowerCase().replaceAll('-', ' ')
-    const filtered = entries.filter(({ name }) => {
-        const item = details[name]
-        return (
+    const filtered = entries.filter(
+        ({ name, effect }) =>
             name.replaceAll('-', ' ').includes(term) ||
-            (item && effectOf(item)?.toLowerCase().includes(term))
-        )
-    })
-    const loading =
-        !entries.length || Object.keys(details).length < entries.length
+            effect.toLowerCase().includes(term)
+    )
 
     return (
         <main className="page-layout">
@@ -135,130 +150,127 @@ export default function Items() {
                         onChange={setQuery}
                     />
                 </PageBanner>
-                {failed ? (
-                    <button
-                        className="action-link"
-                        onClick={() => {
-                            setFailed(false)
-                            setAttempt((a) => a + 1)
-                        }}
-                    >
-                        {t('retry')}
-                    </button>
-                ) : !filtered.length ? (
-                    <p role="status">{t(loading ? 'loading' : 'noItems')}</p>
-                ) : (
+                {failed && (
+                    <div role="alert">
+                        <p>{t('itemsIncomplete')}</p>
+                        <button
+                            className="action-link"
+                            onClick={() => setAttempt((n) => n + 1)}
+                        >
+                            {t('retry')}
+                        </button>
+                    </div>
+                )}
+                {!filtered.length && !failed && (
+                    <p role="status">{t('noItems')}</p>
+                )}
+                {filtered.length > 0 && (
                     <ul className="guide-rows">
-                        {filtered.map(({ name, url }) => {
-                            const item = details[name]
-                            return (
-                                <li key={name}>
-                                    <button
-                                        type="button"
-                                        disabled={item === undefined}
-                                        onClick={async () => {
-                                            if (item) {
-                                                setSelected(item)
-                                                return
+                        {filtered.map((item) => (
+                            <li key={item.name}>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setDetailFailed(false)
+                                        setActive(item)
+                                    }}
+                                >
+                                    <Sprite sprite={item.sprite} />
+                                    <span className="min-w-0 flex-1">
+                                        <strong>
+                                            {item.name.replaceAll('-', ' ')}
+                                        </strong>
+                                        <small
+                                            className="line-clamp-2"
+                                            lang={
+                                                item.effect ? 'en' : undefined
                                             }
-                                            const detail =
-                                                await read<ItemDetail>(
-                                                    url
-                                                ).catch(() => null)
-                                            if (detail) {
-                                                setDetails((prev) => ({
-                                                    ...prev,
-                                                    [name]: detail,
-                                                }))
-                                                setSelected(detail)
-                                            }
-                                        }}
-                                    >
-                                        {item ? (
-                                            <Sprite item={item} />
-                                        ) : (
-                                            <span className="size-11 shrink-0 rounded-xl bg-[var(--tint)]" />
-                                        )}
-                                        <span className="min-w-0 flex-1">
-                                            <strong>
-                                                {name.replaceAll('-', ' ')}
-                                            </strong>
-                                            <small
-                                                className="line-clamp-2"
-                                                lang={item ? 'en' : undefined}
-                                            >
-                                                {item
-                                                    ? effectOf(item) ||
-                                                      t('noDescription')
-                                                    : t(
-                                                          item === null
-                                                              ? 'retry'
-                                                              : 'loading'
-                                                      )}
-                                            </small>
-                                        </span>
-                                        <ChevronRight
-                                            size={18}
-                                            aria-hidden="true"
-                                        />
-                                    </button>
-                                </li>
-                            )
-                        })}
+                                        >
+                                            {item.effect || t('noDescription')}
+                                        </small>
+                                    </span>
+                                    <ChevronRight
+                                        size={18}
+                                        aria-hidden="true"
+                                    />
+                                </button>
+                            </li>
+                        ))}
                     </ul>
                 )}
             </div>
-            {selected && (
+            {active && (
                 <GuideDialog
                     isOpen
                     onOpenChange={(open) => {
-                        if (!open) setSelected(null)
+                        if (!open) setActive(null)
                     }}
                     title={
                         <>
-                            <Sprite item={selected} />
-                            {selected.name.replaceAll('-', ' ')}
+                            <Sprite sprite={active.sprite} />
+                            {active.name.replaceAll('-', ' ')}
                         </>
                     }
                 >
-                    <dl className="guide-facts">
-                        <div>
-                            <dt>{t('category')}</dt>
-                            <dd>
-                                {selected.category.name.replaceAll('-', ' ')}
-                            </dd>
+                    {detailFailed ? (
+                        <div role="alert">
+                            <button
+                                className="action-link"
+                                onClick={() => {
+                                    setDetailFailed(false)
+                                    setDetailAttempt((n) => n + 1)
+                                }}
+                            >
+                                {t('retry')}
+                            </button>
                         </div>
-                        <div>
-                            <dt>{t('flingPower')}</dt>
-                            <dd>{selected.fling_power ?? '–'}</dd>
-                        </div>
-                    </dl>
-                    {selected.attributes.length > 0 && (
-                        <section>
-                            <h3>{t('attributes')}</h3>
-                            <ul className="guide-names">
-                                {selected.attributes.map((attr) => (
-                                    <li key={attr.name}>
-                                        {attr.name.replaceAll('-', ' ')}
-                                    </li>
-                                ))}
-                            </ul>
-                        </section>
+                    ) : !selected ? (
+                        <p role="status">{t('loading')}</p>
+                    ) : (
+                        <>
+                            <dl className="guide-facts">
+                                <div>
+                                    <dt>{t('category')}</dt>
+                                    <dd>
+                                        {selected.category.name.replaceAll(
+                                            '-',
+                                            ' '
+                                        )}
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt>{t('flingPower')}</dt>
+                                    <dd>{selected.fling_power ?? '–'}</dd>
+                                </div>
+                            </dl>
+                            {selected.attributes.length > 0 && (
+                                <section>
+                                    <h3>{t('attributes')}</h3>
+                                    <ul className="guide-names">
+                                        {selected.attributes.map((attr) => (
+                                            <li key={attr.name}>
+                                                {attr.name.replaceAll('-', ' ')}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
+                            <Description
+                                effect={effectOf(selected)}
+                                flavor={
+                                    selected.flavor_text_entries.find(
+                                        (e) => e.language.name === 'en'
+                                    )?.text
+                                }
+                            />
+                            <PokemonNames
+                                label={t('heldByPokemon')}
+                                names={selected.held_by_pokemon.map(
+                                    (entry) => entry.pokemon.name
+                                )}
+                            />
+                        </>
                     )}
-                    <Description
-                        effect={effectOf(selected)}
-                        flavor={
-                            selected.flavor_text_entries.find(
-                                (e) => e.language.name === 'en'
-                            )?.text
-                        }
-                    />
-                    <PokemonNames
-                        label={t('heldByPokemon')}
-                        names={selected.held_by_pokemon.map(
-                            (entry) => entry.pokemon.name
-                        )}
-                    />
                 </GuideDialog>
             )}
         </main>

@@ -117,6 +117,7 @@
     "level": "Level",
     "heldItems": "Held items",
     "searchItem": "Search by name or effect",
+    "itemsIncomplete": "Could not verify the latest items. Some results may be missing.",
     "noItems": "No items found.",
     "nature": "Natures",
     "stat.attack": "Attack",
