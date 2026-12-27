@@ -279,6 +279,9 @@ button:enabled {
     outline: 2px solid var(--action);
     outline-offset: 2px;
 }
+.page-layout [data-slot="input-wrapper"] input:focus-visible {
+    outline: none;
+}
 .page-layout input {
     font-size: 1rem;
     color: var(--ink);
@@ -571,7 +574,6 @@ button:enabled {
     text-transform: capitalize;
 }
 .guide-rows small {
-    display: block;
     color: var(--muted);
     font-size: 0.8125rem;
 }

@@ -116,7 +116,7 @@
     "shed": "Shed",
     "level": "Level",
     "heldItems": "Held items",
-    "searchItem": "Search item name...",
+    "searchItem": "Search by name or effect",
     "noItems": "No items found.",
     "nature": "Natures",
     "stat.attack": "Attack",
