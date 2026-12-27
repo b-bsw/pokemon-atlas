@@ -1,6 +1,27 @@
 import GuideDialog, { Description, PokemonNames } from './GuideDialog'
 import TypeLabel from './TypeLabel'
 import { useTranslate } from '@/i18n/i18nContext'
+import translations from '@/i18n/effects/moves.th.json'
+
+const thaiEffects: Record<string, string> = translations
+const targets: Record<string, string> = {
+    'specific-move': 'ท่าที่กำหนด',
+    'selected-pokemon-me-first': 'โปเกมอนที่เลือก',
+    ally: 'เพื่อนร่วมทีม',
+    'users-field': 'สนามฝ่ายเรา',
+    'user-or-ally': 'ผู้ใช้หรือเพื่อน',
+    'opponents-field': 'สนามฝ่ายตรงข้าม',
+    user: 'ผู้ใช้',
+    'random-opponent': 'สุ่มฝ่ายตรงข้าม',
+    'all-other-pokemon': 'ทุกตัวยกเว้นผู้ใช้',
+    'selected-pokemon': 'โปเกมอนที่เลือก',
+    'all-opponents': 'ฝ่ายตรงข้ามทุกตัว',
+    'entire-field': 'ทั้งสนาม',
+    'user-and-allies': 'ผู้ใช้และเพื่อน',
+    'all-pokemon': 'โปเกมอนทุกตัว',
+    'all-allies': 'เพื่อนทุกตัว',
+    'fainting-pokemon': 'โปเกมอนที่หมดสติ',
+}
 
 export type MoveDetail = {
     name: string
@@ -28,7 +49,7 @@ type Props = {
 }
 
 export default function MoveDialog({ move, isOpen, onOpenChange }: Props) {
-    const { t } = useTranslate()
+    const { t, lang } = useTranslate()
     if (!move) return null
     const entry = move.effect_entries.find((e) => e.language.name === 'en')
     const flavor = move.flavor_text_entries.find(
@@ -48,7 +69,11 @@ export default function MoveDialog({ move, isOpen, onOpenChange }: Props) {
             t('generation'),
             move.generation.name.replace('generation-', '').toUpperCase(),
         ],
-        [t('target'), move.target.name.replaceAll('-', ' ')],
+        [
+            t('target'),
+            (lang === 'th' && targets[move.target.name]) ||
+                move.target.name.replaceAll('-', ' '),
+        ],
     ] as const
 
     return (
@@ -66,6 +91,7 @@ export default function MoveDialog({ move, isOpen, onOpenChange }: Props) {
                 ))}
             </dl>
             <Description
+                thai={thaiEffects[move.name]}
                 effect={entry?.short_effect || entry?.effect}
                 flavor={flavor?.flavor_text}
             />
