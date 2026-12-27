@@ -11,6 +11,9 @@ import GuideDialog, {
     PokemonNames,
 } from '@/components/GuideDialog'
 import index from './held-items.json'
+import translations from '@/i18n/effects/items.th.json'
+
+const thaiEffects: Record<string, string> = translations
 
 type Entry = { name: string; url: string }
 type Summary = { name: string; effect: string; sprite: string | null }
@@ -69,7 +72,7 @@ async function read<T>(url: string, signal?: AbortSignal): Promise<T> {
 }
 
 export default function Items() {
-    const { t } = useTranslate()
+    const { t, lang } = useTranslate()
     const [query, setQuery] = useState('')
     const [entries, setEntries] = useState<Summary[]>(index)
     const [details, setDetails] = useState<Record<string, ItemDetail>>({})
@@ -137,7 +140,8 @@ export default function Items() {
     const filtered = entries.filter(
         ({ name, effect }) =>
             name.replaceAll('-', ' ').includes(term) ||
-            effect.toLowerCase().includes(term)
+            effect.toLowerCase().includes(term) ||
+            thaiEffects[name]?.toLowerCase().includes(term)
     )
 
     return (
@@ -166,36 +170,46 @@ export default function Items() {
                 )}
                 {filtered.length > 0 && (
                     <ul className="guide-rows">
-                        {filtered.map((item) => (
-                            <li key={item.name}>
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setDetailFailed(false)
-                                        setActive(item)
-                                    }}
-                                >
-                                    <Sprite sprite={item.sprite} />
-                                    <span className="min-w-0 flex-1">
-                                        <strong>
-                                            {item.name.replaceAll('-', ' ')}
-                                        </strong>
-                                        <small
-                                            className="line-clamp-2"
-                                            lang={
-                                                item.effect ? 'en' : undefined
-                                            }
-                                        >
-                                            {item.effect || t('noDescription')}
-                                        </small>
-                                    </span>
-                                    <ChevronRight
-                                        size={18}
-                                        aria-hidden="true"
-                                    />
-                                </button>
-                            </li>
-                        ))}
+                        {filtered.map((item) => {
+                            const thai = lang === 'th' && thaiEffects[item.name]
+                            const showSource =
+                                lang === 'th' && !thai && item.effect
+                            return (
+                                <li key={item.name}>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setDetailFailed(false)
+                                            setActive(item)
+                                        }}
+                                    >
+                                        <Sprite sprite={item.sprite} />
+                                        <span className="min-w-0 flex-1">
+                                            <strong>
+                                                {item.name.replaceAll('-', ' ')}
+                                            </strong>
+                                            <small
+                                                className="line-clamp-2"
+                                                lang={
+                                                    !thai && item.effect
+                                                        ? 'en'
+                                                        : undefined
+                                                }
+                                            >
+                                                {showSource && 'EN · '}
+                                                {thai ||
+                                                    item.effect ||
+                                                    t('noDescription')}
+                                            </small>
+                                        </span>
+                                        <ChevronRight
+                                            size={18}
+                                            aria-hidden="true"
+                                        />
+                                    </button>
+                                </li>
+                            )
+                        })}
                     </ul>
                 )}
             </div>
@@ -232,10 +246,12 @@ export default function Items() {
                                 <div>
                                     <dt>{t('category')}</dt>
                                     <dd>
-                                        {selected.category.name.replaceAll(
-                                            '-',
-                                            ' '
-                                        )}
+                                        {selected.category.name === 'held-items'
+                                            ? t('heldItems')
+                                            : selected.category.name.replaceAll(
+                                                  '-',
+                                                  ' '
+                                              )}
                                     </dd>
                                 </div>
                                 <div>
@@ -256,6 +272,7 @@ export default function Items() {
                                 </section>
                             )}
                             <Description
+                                thai={thaiEffects[selected.name]}
                                 effect={effectOf(selected)}
                                 flavor={
                                     selected.flavor_text_entries.find(

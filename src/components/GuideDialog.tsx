@@ -66,26 +66,42 @@ export default function GuideDialog({
 export function Description({
     effect,
     flavor,
+    thai,
 }: {
     effect?: string
     flavor?: string
+    thai?: string
 }) {
-    const { t } = useTranslate()
-    return (
+    const { t, lang } = useTranslate()
+    const translated = lang === 'th' && thai
+    const extra =
+        flavor && flavor.replace(/\s+/g, ' ') !== effect ? flavor : null
+    const original = (
         <>
-            <section>
-                <h3>{t('effect')}</h3>
-                <p lang={effect ? 'en' : undefined}>
-                    {effect || t('noDescription')}
-                </p>
-            </section>
-            {flavor && (
-                <section>
-                    <h3>{t('description')}</h3>
-                    <p lang="en">{flavor}</p>
-                </section>
-            )}
+            {effect && <p lang="en">{effect}</p>}
+            {extra && <p lang="en">{extra}</p>}
         </>
+    )
+    return (
+        <section>
+            <h3>{t('effect')}</h3>
+            {translated && <p>{thai}</p>}
+            {effect || extra ? (
+                translated ? (
+                    <details className="guide-original">
+                        <summary>{t('englishSource')}</summary>
+                        {original}
+                    </details>
+                ) : (
+                    <>
+                        {lang === 'th' && <small>{t('englishSource')}</small>}
+                        {original}
+                    </>
+                )
+            ) : (
+                !translated && <p>{t('noDescription')}</p>
+            )}
+        </section>
     )
 }
 

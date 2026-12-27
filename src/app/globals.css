@@ -534,6 +534,17 @@ button:enabled {
     font-size: 0.9375rem;
     line-height: 1.6;
 }
+.guide-original summary {
+    display: list-item;
+    cursor: pointer;
+    padding-block: 10px;
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--action);
+}
+.guide-body p + p {
+    margin-top: 8px;
+}
 .guide-facts {
     overflow-wrap: anywhere;
     display: grid;
