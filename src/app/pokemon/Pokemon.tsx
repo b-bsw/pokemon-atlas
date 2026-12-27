@@ -9,16 +9,15 @@ import { useTranslate } from '@/i18n/i18nContext'
 import GuideSearch from '@/components/GuideSearch'
 import GuidePagination from '@/components/GuidePagination'
 import PageBanner from '@/components/PageBanner'
+import { listQuery } from './listQuery'
 import styles from './pokedex.module.css'
 
 const sprites =
     'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon'
 const pageSize = 10
-type Entry = { name: string; url: string }
+type Entry = { name: string; id: number; number: string }
 
-function Portrait({ url }: { url: string }) {
-    // Alternate forms can have IDs above 10000, unrelated to list position.
-    const id = url.split('/').filter(Boolean).pop()
+function Portrait({ id }: { id: number }) {
     const [fallback, setFallback] = useState(false)
     const src = fallback
         ? `${sprites}/${id}.png`
@@ -38,9 +37,7 @@ export default function Pokemon() {
     const { t, lang } = useTranslate()
     const params = useSearchParams()
     const search = params.get('q') ?? ''
-    const [entries, setEntries] = useState<
-        (Entry & { number: string })[] | null
-    >(null)
+    const [entries, setEntries] = useState<Entry[] | null>(null)
     const [failed, setFailed] = useState(false)
     const [attempt, setAttempt] = useState(0)
 
@@ -53,12 +50,13 @@ export default function Pokemon() {
                 if (!response.ok) throw new Error(response.statusText)
                 return response.json()
             })
-            .then(({ results }: { results: Entry[] }) =>
+            .then(({ results }: { results: { name: string; url: string }[] }) =>
                 setEntries(
-                    results.map((entry, i) => ({
-                        ...entry,
-                        number: String(i + 1).padStart(4, '0'),
-                    }))
+                    results.map(({ name, url }) => {
+                        // Alternate forms have IDs unrelated to list position.
+                        const id = Number(url.split('/').filter(Boolean).pop())
+                        return { name, id, number: String(id).padStart(4, '0') }
+                    })
                 )
             )
             .catch(() => {
@@ -68,13 +66,10 @@ export default function Pokemon() {
     }, [attempt])
 
     function updateList(query: string, page: number) {
-        const filters = new URLSearchParams()
-        if (query) filters.set('q', query)
-        if (page > 1) filters.set('page', String(page))
         window.history.replaceState(
             null,
             '',
-            filters.size ? '/pokemon?' + filters : '/pokemon'
+            '/pokemon' + listQuery(query, page)
         )
     }
 
@@ -94,6 +89,7 @@ export default function Pokemon() {
         Math.min(pages, parseInt(params.get('page') ?? '1', 10) || 1)
     )
     const visible = results.slice((page - 1) * pageSize, page * pageSize)
+    const filters = listQuery(search, page)
 
     return (
         <main className="page-layout">
@@ -128,10 +124,10 @@ export default function Pokemon() {
                         {visible.map((entry) => (
                             <li key={entry.name}>
                                 <Link
-                                    href={`/pokemon/${entry.name}`}
+                                    href={`/pokemon/${entry.name}${filters}`}
                                     prefetch={false}
                                 >
-                                    <Portrait url={entry.url} />
+                                    <Portrait id={entry.id} />
                                     <span>{entry.name.replace(/-/g, ' ')}</span>
                                     <small>#{entry.number}</small>
                                     <ChevronRight

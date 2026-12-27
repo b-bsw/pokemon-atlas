@@ -4,11 +4,13 @@ import axios from 'axios'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
 import GuideDialog, { Description } from '@/components/GuideDialog'
 import MoveList from '@/components/MoveList'
 import TypeLabel from '@/components/TypeLabel'
 import { useTranslate } from '@/i18n/i18nContext'
+import { listQuery } from '../listQuery'
 import styles from './detail.module.css'
 
 type AbilityDetail = {
@@ -124,7 +126,13 @@ const statNames: Record<string, string> = {
     speed: 'SPD',
 }
 
-function Evolutions({ pokemon }: { pokemon: PokemonData }) {
+function Evolutions({
+    pokemon,
+    filters,
+}: {
+    pokemon: PokemonData
+    filters: string
+}) {
     const { t } = useTranslate()
     const [evolutionChain, setEvolutionChain] = useState<EvolutionMember[]>([])
     const [isLoadingEvolutions, setIsLoadingEvolutions] = useState(true)
@@ -298,7 +306,7 @@ function Evolutions({ pokemon }: { pokemon: PokemonData }) {
                 {evolutionChain.map((member) => (
                     <li key={member.id}>
                         <Link
-                            href={'/pokemon/' + member.name}
+                            href={'/pokemon/' + member.name + filters}
                             prefetch={false}
                             aria-current={
                                 member.id === pokemon.id ? 'page' : undefined
@@ -481,6 +489,9 @@ function LearnedMoves({ moves }: { moves: PokemonMove[] }) {
 
 export default function PokemonDetail({ pokeName }: { pokeName: string }) {
     const { t } = useTranslate()
+    const params = useSearchParams()
+    const filters = listQuery(params.get('q'), Number(params.get('page')))
+    const listHref = '/pokemon' + filters
     const [pokemon, setPokemon] = useState<PokemonData | null>(null)
     const [failed, setFailed] = useState(false)
     useEffect(() => {
@@ -502,7 +513,7 @@ export default function PokemonDetail({ pokeName }: { pokeName: string }) {
         return (
             <main className="not-found">
                 <h1>{t('pokemonNotFound')}</h1>
-                <Link href="/pokemon" className="action-link">
+                <Link href={listHref} className="action-link">
                     {t('pokelist')}
                 </Link>
             </main>
@@ -520,7 +531,7 @@ export default function PokemonDetail({ pokeName }: { pokeName: string }) {
     return (
         <main className="page-layout">
             <div className={'page-panel max-w-5xl ' + styles.detail}>
-                <Link href="/pokemon" className={styles.back}>
+                <Link href={listHref} className={styles.back}>
                     <ArrowLeft size={18} aria-hidden="true" />
                     {t('pokelist')}
                 </Link>
@@ -576,7 +587,7 @@ export default function PokemonDetail({ pokeName }: { pokeName: string }) {
                     </section>
                 </div>
                 <Abilities abilities={pokemon.abilities} />
-                <Evolutions pokemon={pokemon} />
+                <Evolutions pokemon={pokemon} filters={filters} />
                 <LearnedMoves moves={pokemon.moves} />
             </div>
         </main>
