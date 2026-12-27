@@ -1,139 +1,175 @@
 'use client'
-import React, { useEffect, useState } from 'react'
+
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useTranslate } from '@/i18n/i18nContext'
-import {
-    Button,
-    Link,
-    Navbar,
-    NavbarBrand,
-    NavbarContent,
-    NavbarItem,
-    NavbarMenu,
-    NavbarMenuToggle,
-    Switch,
-    Tab,
-    Tabs,
-} from '@heroui/react'
-import { useRouter, usePathname } from 'next/navigation'
 import useDarkMode from '@/hooks/useDarkMode'
-import { MoonIcon } from '@/components/icons/MoonIcon'
-import { SunIcon } from '@/components/icons/SunIcon'
-import logo from '@/app/favicon.ico'
-import Image from 'next/image'
 import { items } from '@/utils/itemIconList'
 
-const MainHeader = () => {
-    const router = useRouter()
-    const path = usePathname()
-
-    const [routeOfTabs, setRouteOfTabs] = useState<string>(path)
-    const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
-
-    const { theme, setTheme } = useDarkMode()
+export default function MainHeader() {
+    const pathname = usePathname()
+    const [menuOpen, setMenuOpen] = useState(false)
     const { t, lang, setLang } = useTranslate()
+    const { theme, setTheme } = useDarkMode()
+
+    const menuButton = useRef<HTMLButtonElement>(null)
+    const header = useRef<HTMLElement>(null)
+    const tool = items.find(({ path }) => pathname === path)
+    const pokemon = pathname.match(/^\/pokemon\/([a-z0-9-]+)$/i)?.[1]
+    const title = pokemon
+        ? pokemon
+              .replaceAll('-', ' ')
+              .replace(/\b\w/g, (c) => c.toUpperCase()) +
+          ' · ' +
+          t('pokelist')
+        : tool
+          ? t(tool.nameTrans)
+          : pathname === '/'
+            ? t('home.title')
+            : lang === 'th'
+              ? 'ไม่พบหน้านี้'
+              : 'Page not found'
 
     useEffect(() => {
-        setRouteOfTabs(path)
-        setIsMenuOpen(false)
-    }, [path])
+        if (!menuOpen) return
+        function dismiss(event: Event) {
+            if (
+                event.target instanceof Node &&
+                !header.current?.contains(event.target)
+            ) {
+                setMenuOpen(false)
+            }
+        }
+        document.addEventListener('focusin', dismiss)
+        document.addEventListener('pointerdown', dismiss)
+        return () => {
+            document.removeEventListener('focusin', dismiss)
+            document.removeEventListener('pointerdown', dismiss)
+        }
+    }, [menuOpen])
 
-    const isDarkMode: boolean = theme === 'dark'
+    const links = items.map(({ icon: Icon, nameTrans, path }) => {
+        const active = pathname === path || pathname.startsWith(path + '/')
+        return (
+            <Link
+                key={path}
+                href={path}
+                prefetch={false}
+                className="nav-link"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => setMenuOpen(false)}
+            >
+                <Icon size={17} aria-hidden="true" />
+                {t(nameTrans)}
+            </Link>
+        )
+    })
+    const navigation = lang === 'th' ? 'เมนูหลัก' : 'Main navigation'
 
     return (
-        <Navbar
-            isBlurred={false}
-            classNames={{
-                base: 'bg-zinc-50 border-b-2 border-zinc-900 dark:bg-zinc-900 dark:border-zinc-50 fixed',
+        <header
+            ref={header}
+            className="site-header"
+            onKeyDown={(event) => {
+                if (event.key === 'Escape' && menuOpen) {
+                    setMenuOpen(false)
+                    menuButton.current?.focus()
+                }
             }}
-            maxWidth="full"
-            isMenuOpen={isMenuOpen}
         >
-            <NavbarMenuToggle
-                aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-                className="text-zinc-900 dark:text-zinc-50 md:hidden"
-                onChange={() => setIsMenuOpen((e) => !e)}
-            />
-
-            <NavbarBrand
-                onClick={() => router.push('/')}
-                className="cursor-pointer"
-            >
-                <Image src={logo} alt="img" />
-            </NavbarBrand>
-
-            <NavbarContent justify="start" className="scll max-md:hidden">
-                <Tabs
-                    className="min-w-max"
-                    selectedKey={routeOfTabs}
-                    variant="underlined"
-                    color="primary"
-                    classNames={{
-                        tabContent: 'text-zinc-900 dark:text-zinc-50 font-bold',
-                        cursor: 'bg-zinc-900 dark:bg-zinc-50 h-1',
-                    }}
+            <title>{title + ' | Poké Atlas'}</title>
+            <div className="site-header-inner">
+                <Link
+                    href="/"
+                    className="brand"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label={
+                        lang === 'th' ? 'หน้าแรก Poké Atlas' : 'Poké Atlas home'
+                    }
                 >
-                    {items.map((item) => (
-                        <Tab
-                            key={item.path}
-                            title={t(item.nameTrans)}
-                            onClick={() => router.push(item.path)}
-                        />
-                    ))}
-                </Tabs>
-            </NavbarContent>
-            <NavbarContent justify="end">
-                <div>
-                    <Switch
-                        thumbIcon={({ className }) =>
-                            !isDarkMode ? (
-                                <SunIcon className={className} />
-                            ) : (
-                                <MoonIcon className={className} />
-                            )
-                        }
-                        isSelected={isDarkMode}
-                        onValueChange={(value) =>
-                            setTheme(value ? 'dark' : 'light')
-                        }
-                    />
-                </div>
-                <Tabs
-                    variant="solid"
-                    color="primary"
-                    selectedKey={lang}
-                    size="sm"
-                    onSelectionChange={(key) => setLang(key as 'en' | 'th')}
-                >
-                    <Tab title="TH" key="th" />
-                    <Tab title="EN" key="en" />
-                </Tabs>
-            </NavbarContent>
-
-            <NavbarMenu className="gap-5 bg-zinc-50 py-10 dark:bg-zinc-900">
-                {items.map((item) => {
-                    const Ic = item.icon
-                    return (
-                        <NavbarItem
-                            key={item.id}
-                            className={`${routeOfTabs === item.path && '**:text-primary'}`}
+                    <span className="brand-mark" aria-hidden="true">
+                        <span />
+                    </span>
+                    <strong>POKÉ ATLAS</strong>
+                </Link>
+                <nav className="desktop-nav" aria-label={navigation}>
+                    {links}
+                </nav>
+                <div className="header-actions">
+                    <div
+                        className="language-switch"
+                        role="group"
+                        aria-label={t('language.switch')}
+                    >
+                        <button
+                            type="button"
+                            onClick={() => setLang('th')}
+                            aria-pressed={lang === 'th'}
                         >
-                            <Button
-                                fullWidth
-                                variant="light"
-                                startContent={<Ic className="text-zinc-900 dark:text-zinc-50" />}
-                                onPress={() => router.push(item.path)}
-                                className="text-zinc-900 dark:text-zinc-50 font-bold hover:bg-zinc-900 hover:text-zinc-50 dark:hover:bg-zinc-50 dark:hover:text-zinc-900 border-2 border-transparent hover:border-zinc-900 dark:hover:border-zinc-50 rounded-lg transition-colors"
-                            >
-                                <div className="w-full text-start">
-                                    {t(item.nameTrans)}
-                                </div>
-                            </Button>
-                        </NavbarItem>
-                    )
-                })}
-            </NavbarMenu>
-        </Navbar>
+                            TH
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setLang('en')}
+                            aria-pressed={lang === 'en'}
+                        >
+                            EN
+                        </button>
+                    </div>
+                    <button
+                        type="button"
+                        className="icon-action"
+                        onClick={() =>
+                            setTheme(theme === 'dark' ? 'light' : 'dark')
+                        }
+                        aria-label={
+                            lang === 'th'
+                                ? theme === 'dark'
+                                    ? 'ใช้โหมดสว่าง'
+                                    : 'ใช้โหมดมืด'
+                                : theme === 'dark'
+                                  ? 'Switch to light mode'
+                                  : 'Switch to dark mode'
+                        }
+                    >
+                        {theme === 'dark' ? (
+                            <Sun size={18} />
+                        ) : (
+                            <Moon size={18} />
+                        )}
+                    </button>
+                    <button
+                        type="button"
+                        ref={menuButton}
+                        aria-controls={menuOpen ? 'mobile-menu' : undefined}
+                        className="icon-action menu-toggle"
+                        onClick={() => setMenuOpen((open) => !open)}
+                        aria-label={
+                            lang === 'th'
+                                ? menuOpen
+                                    ? 'ปิดเมนู'
+                                    : 'เปิดเมนู'
+                                : menuOpen
+                                  ? 'Close menu'
+                                  : 'Open menu'
+                        }
+                        aria-expanded={menuOpen}
+                    >
+                        {menuOpen ? <X size={20} /> : <Menu size={20} />}
+                    </button>
+                </div>
+            </div>
+            {menuOpen && (
+                <nav
+                    id="mobile-menu"
+                    className="mobile-nav"
+                    aria-label={navigation}
+                >
+                    {links}
+                </nav>
+            )}
+        </header>
     )
 }
-
-export default MainHeader

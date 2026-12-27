@@ -1,0 +1,324 @@
+.home {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: calc(100svh - 76px);
+    padding: clamp(32px, 6vh, 80px) 5vw 20px;
+    background: var(--paper);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.home ::selection {
+    background: var(--action);
+    color: var(--action-text);
+}
+
+.content,
+.home footer {
+    width: min(100%, 1024px);
+    margin: auto;
+}
+
+.home :is(a, button) {
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.home :is(a, button):focus-visible,
+.home form:focus-within {
+    outline: 3px solid var(--action);
+    outline-offset: 3px;
+}
+
+.heading {
+    display: grid;
+    grid-template-columns: 1fr 1.22fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.heading h1 {
+    font-size: 2.625rem;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.heading form {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 7px 7px 20px;
+    color: var(--muted);
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.heading input {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    outline: none;
+    caret-color: var(--action);
+}
+
+.heading input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.heading button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: var(--action-text);
+    background: var(--action);
+    border-radius: 9px;
+}
+
+.heading button:hover {
+    background: var(--ink);
+}
+
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 16px;
+    padding-left: 6px;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.examples a {
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 500;
+    text-underline-offset: 4px;
+}
+
+.examples a:hover {
+    color: var(--action);
+    text-decoration: underline;
+}
+
+.shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.shortcuts a {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--gold);
+    color: var(--gold-ink);
+    border-radius: var(--panel-radius);
+    min-height: 296px;
+    padding: 26px;
+}
+
+.shortcuts a + a {
+    background: var(--lavender);
+    color: var(--lavender-ink);
+}
+
+.shortcuts img {
+    position: absolute;
+    z-index: -1;
+    top: 4%;
+    right: 3%;
+    width: auto;
+    height: 63.08%;
+    max-width: 61%;
+    object-fit: contain;
+    object-position: top right;
+}
+
+.shortcuts a:first-child img {
+    right: 6%;
+}
+
+.shortcuts span {
+    overflow-wrap: anywhere;
+    font-size: 1.875rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    max-width: 85%;
+}
+
+.shortcuts svg {
+    flex: none;
+    margin-bottom: 5px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 24px;
+    gap: 8px;
+}
+
+.tools a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 60px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.tools svg {
+    color: var(--action);
+}
+.tools a:is(:hover, :active) {
+    background: var(--tint);
+}
+
+.home footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    margin-block: 38px 0;
+    font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home :is(a, button) {
+        transition:
+            color 160ms,
+            background-color 160ms;
+    }
+    .heading button:active {
+        transform: scale(0.96);
+    }
+    .shortcuts img {
+        transition: translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .shortcuts a:is(:hover, :focus-visible) img {
+        translate: -4% 3%;
+    }
+}
+
+@container content (max-width: 59.375rem) {
+    .heading {
+        display: block;
+        margin-bottom: 14px;
+    }
+    .heading h1 {
+        font-size: var(--font-size-display-tablet);
+        margin-bottom: 16px;
+    }
+    .shortcuts a {
+        padding: 20px;
+    }
+    .shortcuts span {
+        font-size: var(--font-size-section);
+    }
+}
+
+@container content (max-width: 42.5rem) {
+    .home {
+        min-height: calc(100svh - 68px);
+        padding: 32px 18px 16px;
+    }
+    .heading h1 {
+        font-size: 1.875rem;
+    }
+    .heading form {
+        gap: 10px;
+        padding: 6px 6px 6px 14px;
+    }
+    .heading button {
+        width: 44px;
+        height: 44px;
+    }
+    .examples {
+        column-gap: 12px;
+        font-size: var(--font-size-compact);
+    }
+    .shortcuts {
+        gap: 10px;
+    }
+    .shortcuts a {
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: start;
+        gap: 6px;
+        padding: 15px;
+        min-height: 240px;
+    }
+    .shortcuts img {
+        height: 48.14%;
+        max-width: 85%;
+    }
+    .shortcuts span {
+        font-size: var(--font-size-subheading);
+        max-width: 100%;
+    }
+    .shortcuts svg {
+        width: 21px;
+        height: 21px;
+        margin: 0;
+    }
+    .tools {
+        grid-template-columns: 1fr 1fr;
+        margin-top: 18px;
+        gap: 0 12px;
+    }
+    .tools a {
+        justify-content: start;
+        padding-left: 10px;
+        font-size: 0.9375rem;
+    }
+    .home footer {
+        margin-top: 28px;
+    }
+}
+
+@container content (max-width: 22.5rem) {
+    .home {
+        padding-inline: 14px;
+    }
+    .examples {
+        column-gap: 9px;
+    }
+    .heading form > svg {
+        display: none;
+    }
+    .home footer span + span {
+        display: none;
+    }
+}
+
+@container content (max-width: 19.9rem) {
+    .shortcuts, .tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .shortcuts a {
+        padding-top: 132px;
+    }
+    .shortcuts img {
+        height: 112px;
+    }
+    .heading h1, .tools a {
+        overflow-wrap: anywhere;
+    }
+}

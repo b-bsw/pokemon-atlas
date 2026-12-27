@@ -1,177 +1,116 @@
 'use client'
+
 import { useTranslate } from '@/i18n/i18nContext'
-import {
-    Table,
-    TableHeader,
-    TableColumn,
-    TableBody,
-    TableRow,
-    TableCell,
-} from '@heroui/react'
+import styles from './reference.module.css'
 
-const naturesData = [
-    {
-        plus: '+ stat.attack',
-        natures: [
-            { name: 'Hardy', neutral: true },
-            { name: 'Lonely', neutral: false },
-            { name: 'Adamant', neutral: false },
-            { name: 'Naughty', neutral: false },
-            { name: 'Brave', neutral: false },
-        ],
-    },
-    {
-        plus: '+ stat.defense',
-        natures: [
-            { name: 'Bold', neutral: false },
-            { name: 'Docile', neutral: true },
-            { name: 'Impish', neutral: false },
-            { name: 'Lax', neutral: false },
-            { name: 'Relaxed', neutral: false },
-        ],
-    },
-    {
-        plus: '+ stat.spAtk',
-        natures: [
-            { name: 'Modest', neutral: false },
-            { name: 'Mild', neutral: false },
-            { name: 'Bashful', neutral: true },
-            { name: 'Rash', neutral: false },
-            { name: 'Quiet', neutral: false },
-        ],
-    },
-    {
-        plus: '+ stat.spDef',
-        natures: [
-            { name: 'Calm', neutral: false },
-            { name: 'Gentle', neutral: false },
-            { name: 'Careful', neutral: false },
-            { name: 'Quirky', neutral: true },
-            { name: 'Sassy', neutral: false },
-        ],
-    },
-    {
-        plus: '+ stat.speed',
-        natures: [
-            { name: 'Timid', neutral: false },
-            { name: 'Hasty', neutral: false },
-            { name: 'Jolly', neutral: false },
-            { name: 'Naive', neutral: false },
-            { name: 'Serious', neutral: true },
-        ],
-    },
+const stats = [
+    'stat.attack',
+    'stat.defense',
+    'stat.spAtk',
+    'stat.spDef',
+    'stat.speed',
 ]
+// Rows increase a stat, columns decrease it. The diagonal is neutral.
+const natures = [
+    ['Hardy', 'Lonely', 'Adamant', 'Naughty', 'Brave'],
+    ['Bold', 'Docile', 'Impish', 'Lax', 'Relaxed'],
+    ['Modest', 'Mild', 'Bashful', 'Rash', 'Quiet'],
+    ['Calm', 'Gentle', 'Careful', 'Quirky', 'Sassy'],
+    ['Timid', 'Hasty', 'Jolly', 'Naive', 'Serious'],
+]
+const alphabetical = natures
+    .flatMap((row, up) => row.map((name, down) => ({ name, up, down })))
+    .sort((a, b) => a.name.localeCompare(b.name))
 
-const TableNature = () => {
-    const { t } = useTranslate()
-
+export default function TableNature() {
+    const { t, lang } = useTranslate()
+    const neutral = lang === 'th' ? 'ไม่มีผลต่อค่าสถานะ' : 'No stat changes'
     return (
-        <div className="w-full max-w-5xl overflow-auto">
-            <Table
-                aria-label="Pokemon nature table"
-                classNames={{
-                    wrapper:
-                        'border-2 border-zinc-900 dark:border-zinc-50 shadow-none rounded-xl bg-zinc-50 dark:bg-zinc-900',
-                    th: 'text-center bg-zinc-900 text-zinc-50 dark:bg-zinc-50 dark:text-zinc-900 font-bold uppercase',
-                    td: 'text-center font-semibold',
-                    tr: 'border-b-2 border-transparent transition-colors',
-                }}
-            >
-                <TableHeader>
-                    <TableColumn> </TableColumn>
-                    <TableColumn className="text-danger-500 font-prompt font-bold dark:text-red-500">
-                        - {t('stat.attack')}
-                    </TableColumn>
-                    <TableColumn className="text-danger-500 font-prompt font-bold dark:text-red-500">
-                        - {t('stat.defense')}
-                    </TableColumn>
-                    <TableColumn className="text-danger-500 font-prompt font-bold dark:text-red-500">
-                        - {t('stat.spAtk')}
-                    </TableColumn>
-                    <TableColumn className="text-danger-500 font-prompt font-bold dark:text-red-500">
-                        - {t('stat.spDef')}
-                    </TableColumn>
-                    <TableColumn className="text-danger-500 font-prompt font-bold dark:text-red-500">
-                        - {t('stat.speed')}
-                    </TableColumn>
-                </TableHeader>
-
-                <TableBody>
-                    {naturesData.map((row, index) => (
-                        <TableRow key={index}>
-                            <TableCell className="font-prompt text-left font-bold text-nowrap text-green-600 dark:text-green-400/90">
-                                {row.plus
-                                    .replace('stat.', '')
-                                    .includes('Atk') ||
-                                row.plus.replace('stat.', '').includes('Def')
-                                    ? row.plus.split(' ')[0] +
-                                      ' ' +
-                                      t('stat.' + row.plus.split('.')[1])
-                                    : row.plus.split(' ')[0] +
-                                      ' ' +
-                                      t('stat.' + row.plus.split('.')[1])}
-                            </TableCell>
-                            <TableCell>
-                                <span
+        <>
+            <table className={styles.matrix} aria-label={t('nature')}>
+                <thead>
+                    <tr>
+                        <th>{t('nature')}</th>
+                        {stats.map((stat) => (
+                            <th scope="col" key={stat}>
+                                − {t(stat)}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {natures.map((row, i) => (
+                        <tr key={stats[i]}>
+                            <th scope="row">+ {t(stats[i])}</th>
+                            {row.map((name, j) => (
+                                <td
+                                    key={name}
                                     className={
-                                        row.natures[0].neutral
-                                            ? 'text-zinc-500 dark:text-zinc-400'
-                                            : 'font-bold text-zinc-900 dark:text-zinc-50'
+                                        i === j ? styles.neutral : undefined
                                     }
                                 >
-                                    {row.natures[0].name}
-                                </span>
-                            </TableCell>
-                            <TableCell>
-                                <span
-                                    className={
-                                        row.natures[1].neutral
-                                            ? 'text-zinc-500 dark:text-zinc-400'
-                                            : 'font-bold text-zinc-900 dark:text-zinc-50'
-                                    }
-                                >
-                                    {row.natures[1].name}
-                                </span>
-                            </TableCell>
-                            <TableCell>
-                                <span
-                                    className={
-                                        row.natures[2].neutral
-                                            ? 'text-zinc-500 dark:text-zinc-400'
-                                            : 'font-bold text-zinc-900 dark:text-zinc-50'
-                                    }
-                                >
-                                    {row.natures[2].name}
-                                </span>
-                            </TableCell>
-                            <TableCell>
-                                <span
-                                    className={
-                                        row.natures[3].neutral
-                                            ? 'text-zinc-500 dark:text-zinc-400'
-                                            : 'font-bold text-zinc-900 dark:text-zinc-50'
-                                    }
-                                >
-                                    {row.natures[3].name}
-                                </span>
-                            </TableCell>
-                            <TableCell>
-                                <span
-                                    className={
-                                        row.natures[4].neutral
-                                            ? 'text-zinc-500 dark:text-zinc-400'
-                                            : 'font-bold text-zinc-900 dark:text-zinc-50'
-                                    }
-                                >
-                                    {row.natures[4].name}
-                                </span>
-                            </TableCell>
-                        </TableRow>
+                                    {name}
+                                    {i === j && (
+                                        <span className="sr-only">
+                                            {' '}
+                                            {neutral}
+                                        </span>
+                                    )}
+                                </td>
+                            ))}
+                        </tr>
                     ))}
-                </TableBody>
-            </Table>
-        </div>
+                </tbody>
+            </table>
+            <p className={styles.key}>
+                {lang === 'th'
+                    ? 'แถวคือค่าที่เพิ่มขึ้น คอลัมน์คือค่าที่ลดลง ช่องสีม่วงอ่อนไม่เปลี่ยนค่าสถานะ'
+                    : 'Rows show the increased stat and columns show the decreased stat. Highlighted natures are neutral.'}
+            </p>
+            <table className={styles.natures} aria-label={t('nature')}>
+                <thead>
+                    <tr>
+                        <th scope="col">{t('nature')}</th>
+                        <th scope="col">
+                            {lang === 'th' ? 'เพิ่มขึ้น' : 'Increases'}
+                        </th>
+                        <th scope="col">
+                            {lang === 'th' ? 'ลดลง' : 'Decreases'}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {alphabetical.map(({ name, up, down }) => (
+                        <tr key={name}>
+                            <th scope="row">{name}</th>
+                            {up === down ? (
+                                <td className={styles.neutral} colSpan={2}>
+                                    {neutral}
+                                </td>
+                            ) : (
+                                <>
+                                    <td>
+                                        <span aria-hidden="true">
+                                            {lang === 'th'
+                                                ? 'เพิ่ม'
+                                                : 'Increases'}{' '}
+                                        </span>
+                                        {t(stats[up])}
+                                    </td>
+                                    <td>
+                                        <span aria-hidden="true">
+                                            {lang === 'th'
+                                                ? 'ลด'
+                                                : 'Decreases'}{' '}
+                                        </span>
+                                        {t(stats[down])}
+                                    </td>
+                                </>
+                            )}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </>
     )
 }
-
-export default TableNature

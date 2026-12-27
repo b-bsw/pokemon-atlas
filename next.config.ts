@@ -1,15 +1,16 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-    /* config options here */
     reactCompiler: true,
     images: {
-        unoptimized: true,
+        minimumCacheTTL: 7 * 24 * 60 * 60,
         remotePatterns: [
             {
                 protocol: 'https',
                 hostname: 'raw.githubusercontent.com',
-                pathname: '/**',
+                port: '',
+                pathname: '/PokeAPI/sprites/master/sprites/**',
+                search: '',
             },
         ],
     },

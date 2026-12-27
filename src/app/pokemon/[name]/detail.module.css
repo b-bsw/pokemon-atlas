@@ -1,0 +1,195 @@
+.detail {
+    gap: 32px;
+}
+.detail h2 {
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+}
+.back,
+.more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--action);
+    font-weight: 500;
+    align-self: start;
+    min-height: 44px;
+}
+.back {
+    margin-block: -14px;
+}
+.summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.summary section {
+    border-radius: var(--panel-radius);
+    padding: 24px;
+}
+.identity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--gold-ink);
+}
+.identity h1 {
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    text-transform: capitalize;
+    margin-block: 8px 16px;
+}
+.identity > img {
+    width: 44%;
+    max-width: 192px;
+    height: auto;
+    object-fit: contain;
+}
+.types {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.identity .types > span {
+    background: #fff9;
+    padding: 5px 9px;
+    border-radius: 12px;
+}
+.stats {
+    background: var(--field);
+    border: 1px solid var(--line);
+}
+.stats > div {
+    display: grid;
+    grid-template-columns: 70px 34px 1fr;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.875rem;
+    padding-block: 3px;
+}
+.stats > div > span {
+    color: var(--muted);
+}
+.stats > div > div {
+    height: 8px;
+    border-radius: 8px;
+    background: var(--tint);
+}
+.stats > div > div > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--action);
+}
+.stats p {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    margin-top: 12px;
+}
+.abilities,
+.chain {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 10px;
+}
+.abilities button,
+.chain a {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    background: var(--field);
+    border-radius: 14px;
+    color: var(--ink);
+    text-align: left;
+    text-transform: capitalize;
+    height: 100%;
+    overflow-wrap: anywhere;
+}
+.abilities button {
+    justify-content: space-between;
+    font-weight: 500;
+}
+.abilities svg {
+    color: var(--action);
+}
+.abilities small,
+.chain small {
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+}
+.abilities button:hover,
+.chain a:hover,
+.chain a[aria-current] {
+    background: var(--tint);
+    border-color: var(--action);
+}
+.chain a > img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+.chain strong {
+    font-weight: 600;
+}
+.chain .types {
+    margin-block: 6px;
+}
+.methods {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.methods button {
+    font-size: 0.875rem;
+    padding: 10px 14px;
+    min-height: 44px;
+    border-radius: 12px;
+    font-weight: 500;
+    color: var(--muted);
+}
+.methods button:hover {
+    background: var(--tint);
+}
+.methods button[aria-pressed='true'] {
+    background: var(--action);
+    color: var(--action-text);
+}
+.more {
+    display: flex;
+    margin: 16px auto 0;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: var(--tint);
+}
+@media (max-width: 880px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+    .identity > img {
+        max-width: 150px;
+    }
+    .identity h1 {
+        font-size: var(--font-size-section);
+    }
+    .summary section {
+        padding: 18px;
+    }
+    .detail {
+        gap: 24px;
+    }
+    .methods button {
+        font-size: var(--font-size-compact);
+        padding: 8px;
+    }
+}

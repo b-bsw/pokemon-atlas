@@ -25,20 +25,8 @@ type I18nContextType = {
 
 const I18nContext = createContext<I18nContextType | null>(null)
 
-// Get initial language from localStorage or default to 'th'
-const getInitialLang = (): Locale => {
-    if (typeof window !== 'undefined') {
-        const stored = localStorage.getItem(LANG_STORAGE_KEY)
-        if (stored === 'en' || stored === 'th') {
-            return stored
-        }
-    }
-    return 'th' // Default to Thai
-}
-
 export function I18nProvider({ children }: { children: ReactNode }) {
     const [lang, setLangState] = useState<Locale>('th')
-    const [isHydrated, setIsHydrated] = useState(false)
 
     // Hydrate from localStorage on mount
     useEffect(() => {
@@ -46,8 +34,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         if (stored === 'en' || stored === 'th') {
             setLangState(stored)
         }
-        setIsHydrated(true)
     }, [])
+
+    useEffect(() => {
+        document.documentElement.lang = lang
+    }, [lang])
 
     // Save to localStorage when language changes
     const setLang = (newLang: Locale) => {
