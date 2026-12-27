@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import useCatalog from '@/hooks/useCatalog'
 import { useSearchParams } from 'next/navigation'
 import { useTranslate } from '@/i18n/i18nContext'
 import PageBanner from '@/components/PageBanner'
@@ -8,35 +8,13 @@ import MoveList from '@/components/MoveList'
 import GuideSearch from '@/components/GuideSearch'
 import GuidePagination from '@/components/GuidePagination'
 
-type Move = { name: string; url: string; id: number }
 const pageSize = 10
 
 export default function Moves() {
     const { t } = useTranslate()
     const params = useSearchParams()
     const query = params.get('q') ?? ''
-    const [moves, setMoves] = useState<Move[] | null>(null)
-    const [failed, setFailed] = useState(false)
-    const [attempt, setAttempt] = useState(0)
-    useEffect(() => {
-        const controller = new AbortController()
-        fetch('https://pokeapi.co/api/v2/move?limit=934&offset=0', {
-            signal: controller.signal,
-        })
-            .then((response) => {
-                if (!response.ok) throw new Error(response.statusText)
-                return response.json()
-            })
-            .then(({ results }: { results: Move[] }) =>
-                setMoves(
-                    results.map((entry, index) => ({ ...entry, id: index + 1 }))
-                )
-            )
-            .catch(() => {
-                if (!controller.signal.aborted) setFailed(true)
-            })
-        return () => controller.abort()
-    }, [attempt])
+    const { entries: moves, failed, retry } = useCatalog('move')
 
     const term = query.trim().toLowerCase().replaceAll('-', ' ')
     const results = (moves ?? []).filter((move) =>
@@ -70,15 +48,11 @@ export default function Moves() {
                     />
                 </PageBanner>
                 {failed ? (
-                    <button
-                        className="action-link"
-                        onClick={() => {
-                            setFailed(false)
-                            setAttempt((a) => a + 1)
-                        }}
-                    >
-                        {t('retry')}
-                    </button>
+                    <div role="alert">
+                        <button className="action-link" onClick={retry}>
+                            {t('retry')}
+                        </button>
+                    </div>
                 ) : !moves ? (
                     <p role="status">{t('loading')}</p>
                 ) : !visible.length ? (

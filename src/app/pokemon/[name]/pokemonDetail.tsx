@@ -493,7 +493,8 @@ export default function PokemonDetail({ pokeName }: { pokeName: string }) {
     const filters = listQuery(params.get('q'), Number(params.get('page')))
     const listHref = '/pokemon' + filters
     const [pokemon, setPokemon] = useState<PokemonData | null>(null)
-    const [failed, setFailed] = useState(false)
+    const [error, setError] = useState<'missing' | 'network' | null>(null)
+    const [attempt, setAttempt] = useState(0)
     useEffect(() => {
         const controller = new AbortController()
         axios
@@ -503,16 +504,36 @@ export default function PokemonDetail({ pokeName }: { pokeName: string }) {
                 { signal: controller.signal }
             )
             .then(({ data }) => setPokemon(data))
-            .catch(() => {
-                if (!controller.signal.aborted) setFailed(true)
+            .catch((reason) => {
+                if (!controller.signal.aborted)
+                    setError(
+                        axios.isAxiosError(reason) &&
+                            reason.response?.status === 404
+                            ? 'missing'
+                            : 'network'
+                    )
             })
         return () => controller.abort()
-    }, [pokeName])
+    }, [pokeName, attempt])
 
-    if (failed)
+    if (error)
         return (
             <main className="not-found">
-                <h1>{t('pokemonNotFound')}</h1>
+                {error === 'missing' ? (
+                    <h1>{t('pokemonNotFound')}</h1>
+                ) : (
+                    <div role="alert">
+                        <button
+                            className="action-link"
+                            onClick={() => {
+                                setError(null)
+                                setAttempt((n) => n + 1)
+                            }}
+                        >
+                            {t('retry')}
+                        </button>
+                    </div>
+                )}
                 <Link href={listHref} className="action-link">
                     {t('pokelist')}
                 </Link>

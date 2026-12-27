@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import useCatalog from '@/hooks/useCatalog'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
@@ -15,7 +16,6 @@ import styles from './pokedex.module.css'
 const sprites =
     'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon'
 const pageSize = 10
-type Entry = { name: string; id: number; number: string }
 
 function Portrait({ id }: { id: number }) {
     const [fallback, setFallback] = useState(false)
@@ -34,36 +34,10 @@ function Portrait({ id }: { id: number }) {
 }
 
 export default function Pokemon() {
-    const { t, lang } = useTranslate()
+    const { t } = useTranslate()
     const params = useSearchParams()
     const search = params.get('q') ?? ''
-    const [entries, setEntries] = useState<Entry[] | null>(null)
-    const [failed, setFailed] = useState(false)
-    const [attempt, setAttempt] = useState(0)
-
-    useEffect(() => {
-        const controller = new AbortController()
-        fetch('https://pokeapi.co/api/v2/pokemon?limit=1328&offset=0', {
-            signal: controller.signal,
-        })
-            .then((response) => {
-                if (!response.ok) throw new Error(response.statusText)
-                return response.json()
-            })
-            .then(({ results }: { results: { name: string; url: string }[] }) =>
-                setEntries(
-                    results.map(({ name, url }) => {
-                        // Alternate forms have IDs unrelated to list position.
-                        const id = Number(url.split('/').filter(Boolean).pop())
-                        return { name, id, number: String(id).padStart(4, '0') }
-                    })
-                )
-            )
-            .catch(() => {
-                if (!controller.signal.aborted) setFailed(true)
-            })
-        return () => controller.abort()
-    }, [attempt])
+    const { entries, failed, retry } = useCatalog('pokemon')
 
     function updateList(query: string, page: number) {
         window.history.replaceState(
@@ -81,7 +55,7 @@ export default function Pokemon() {
     const results = (entries ?? []).filter(
         (entry) =>
             entry.name.replace(/-/g, ' ').includes(term) ||
-            entry.number.includes(term)
+            String(entry.id).padStart(4, '0').includes(term)
     )
     const pages = Math.ceil(results.length / pageSize)
     const page = Math.max(
@@ -103,16 +77,8 @@ export default function Pokemon() {
                 </PageBanner>
                 {failed ? (
                     <div role="alert">
-                        <button
-                            className="action-link"
-                            onClick={() => {
-                                setFailed(false)
-                                setAttempt((a) => a + 1)
-                            }}
-                        >
-                            {lang === 'th'
-                                ? 'โหลดไม่สำเร็จ ลองอีกครั้ง'
-                                : 'Loading failed. Try again'}
+                        <button className="action-link" onClick={retry}>
+                            {t('retry')}
                         </button>
                     </div>
                 ) : !entries ? (
@@ -129,7 +95,9 @@ export default function Pokemon() {
                                 >
                                     <Portrait id={entry.id} />
                                     <span>{entry.name.replace(/-/g, ' ')}</span>
-                                    <small>#{entry.number}</small>
+                                    <small>
+                                        #{String(entry.id).padStart(4, '0')}
+                                    </small>
                                     <ChevronRight
                                         size={18}
                                         aria-hidden="true"
