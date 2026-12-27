@@ -1,256 +1,154 @@
 'use client'
 
-import { useTranslate } from '@/i18n/i18nContext'
-import {
-    getKeyValue,
-    Input,
-    Skeleton,
-} from '@heroui/react'
-import DataTable from '@/components/table/DataTable'
-import PageBanner from '@/components/PageBanner'
-import axios from 'axios'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useMemo, useState, useRef, useCallback } from 'react'
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import { ChevronRight } from 'lucide-react'
+import { useTranslate } from '@/i18n/i18nContext'
+import GuideSearch from '@/components/GuideSearch'
+import GuidePagination from '@/components/GuidePagination'
+import PageBanner from '@/components/PageBanner'
+import styles from './pokedex.module.css'
 
-type PokemonItem = {
-    id: number
-    name: string
-    url: string
-    numberOfPokemon: string
-    img: string
-    isLoaded: boolean
-    isFetching: boolean
+const sprites =
+    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon'
+const pageSize = 10
+type Entry = { name: string; url: string }
+
+function Portrait({ url }: { url: string }) {
+    // Alternate forms can have IDs above 10000, unrelated to list position.
+    const id = url.split('/').filter(Boolean).pop()
+    const [fallback, setFallback] = useState(false)
+    const src = fallback
+        ? `${sprites}/${id}.png`
+        : `${sprites}/other/official-artwork/${id}.png`
+    return (
+        <Image
+            src={src}
+            width={52}
+            height={52}
+            alt=""
+            onError={() => setFallback(true)}
+        />
+    )
 }
 
-type PokemonList = PokemonItem[]
-
 export default function Pokemon() {
-    const router = useRouter()
-    const searchParams = useSearchParams()
+    const { t, lang } = useTranslate()
+    const params = useSearchParams()
+    const search = params.get('q') ?? ''
+    const [entries, setEntries] = useState<
+        (Entry & { number: string })[] | null
+    >(null)
+    const [failed, setFailed] = useState(false)
+    const [attempt, setAttempt] = useState(0)
 
-    // Initialize from URL params
-    const initialSearch = searchParams.get('q') || ''
-    const initialPage = parseInt(searchParams.get('page') || '1', 10)
-
-    const [dataPokemon, setDataPokemon] = useState<PokemonList>([])
-    const [page, setPage] = useState<number>(initialPage)
-    const [isLoading, setIsLoading] = useState<boolean>(true)
-    const [search, setSearch] = useState<string>(initialSearch)
-    const fetchedIds = useRef<Set<number>>(new Set())
-
-    const { t } = useTranslate()
-
-    // Update URL when search or page changes
-    const updateURL = useCallback(
-        (newSearch: string, newPage: number) => {
-            const params = new URLSearchParams()
-            if (newSearch) params.set('q', newSearch)
-            if (newPage > 1) params.set('page', newPage.toString())
-            const queryString = params.toString()
-            router.replace(`/pokemon${queryString ? `?${queryString}` : ''}`, {
-                scroll: false,
+    useEffect(() => {
+        const controller = new AbortController()
+        fetch('https://pokeapi.co/api/v2/pokemon?limit=1328&offset=0', {
+            signal: controller.signal,
+        })
+            .then((response) => {
+                if (!response.ok) throw new Error(response.statusText)
+                return response.json()
             })
-        },
-        [router]
-    )
-
-    // Initial loading - get list of all Pokemon
-    const loading = async () => {
-        try {
-            const res = await axios.get(
-                `https://pokeapi.co/api/v2/pokemon?limit=1328&offset=0`
-            )
-            const data = res.data.results
-            const dataWithIndex: PokemonList = data.map(
-                (e: { name: string; url: string }, index: number) => ({
-                    id: index + 1,
-                    name: e.name,
-                    url: e.url,
-                    numberOfPokemon: (index + 1).toString().padStart(4, '0'),
-                    img: '', // Will be fetched later
-                    isLoaded: false,
-                    isFetching: false,
-                })
-            )
-            setDataPokemon(dataWithIndex)
-            if (!searchParams.get('page')) setPage(1)
-            setIsLoading(false)
-        } catch (err) {
-            console.log(err)
-        }
-    }
-
-    // Fetch sprite for a specific Pokemon
-    const fetchPokemonSprite = async (pokemon: PokemonItem) => {
-        if (fetchedIds.current.has(pokemon.id)) return
-
-        fetchedIds.current.add(pokemon.id)
-
-        try {
-            const response = await axios.get(pokemon.url)
-            const sprites = response.data.sprites
-            const imgUrl =
-                sprites.other?.['official-artwork']?.front_default ||
-                sprites.other?.dream_world?.front_default ||
-                sprites.front_default ||
-                ''
-
-            setDataPokemon((prev) =>
-                prev.map((p) =>
-                    p.id === pokemon.id
-                        ? { ...p, img: imgUrl, isFetching: false }
-                        : p
+            .then(({ results }: { results: Entry[] }) =>
+                setEntries(
+                    results.map((entry, i) => ({
+                        ...entry,
+                        number: String(i + 1).padStart(4, '0'),
+                    }))
                 )
             )
-        } catch (err) {
-            console.error(`Error fetching sprite for ${pokemon.name}:`, err)
-            // Set a fallback image
-            setDataPokemon((prev) =>
-                prev.map((p) =>
-                    p.id === pokemon.id
-                        ? {
-                              ...p,
-                              img: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`,
-                              isFetching: false,
-                          }
-                        : p
-                )
-            )
-        }
+            .catch(() => {
+                if (!controller.signal.aborted) setFailed(true)
+            })
+        return () => controller.abort()
+    }, [attempt])
+
+    function updateList(query: string, page: number) {
+        const filters = new URLSearchParams()
+        if (query) filters.set('q', query)
+        if (page > 1) filters.set('page', String(page))
+        window.history.replaceState(
+            null,
+            '',
+            filters.size ? '/pokemon?' + filters : '/pokemon'
+        )
     }
 
-    // Fetch sprites for current page items
-    useEffect(() => {
-        if (items.length > 0) {
-            items.forEach((item) => {
-                if (!item.img && !item.isFetching) {
-                    fetchPokemonSprite(item)
-                }
-            })
-        }
-    }, [page, dataPokemon.length])
-
-    useEffect(() => {
-        loading()
-    }, [])
-
-    const columns = [
-        { key: 'id', label: t('index') },
-        { key: 'name', label: t('name') },
-        { key: 'numberOfPokemon', label: t('no.') },
-    ]
-
-    const filtered = useMemo(() => {
-        return dataPokemon.filter((p) => {
-            const s = search.toLowerCase().replace(/-/g, ' ')
-            const name = p.name.toLowerCase().replace(/-/g, ' ')
-            return name.includes(s) || p.numberOfPokemon.includes(s)
-        })
-    }, [search, dataPokemon])
-
-    const pages = Math.ceil(filtered.length / 10)
-
-    const items = useMemo(() => {
-        const start = (page - 1) * 10
-        const end = start + 10
-        return filtered.slice(start, end)
-    }, [page, filtered])
-
-    // Fetch sprites when items change (page change or search)
-    useEffect(() => {
-        items.forEach((item) => {
-            if (!item.img && !fetchedIds.current.has(item.id)) {
-                fetchPokemonSprite(item)
-            }
-        })
-    }, [items])
-
-    // Handle search change with callback to prevent input freezing
-    const handleSearchChange = useCallback(
-        (value: string) => {
-            setSearch(value)
-            setPage(1)
-            updateURL(value, 1)
-        },
-        [updateURL]
+    const term = search
+        .trim()
+        .toLowerCase()
+        .replace(/^#(?=\d+$)/, '')
+        .replace(/-/g, ' ')
+    const results = (entries ?? []).filter(
+        (entry) =>
+            entry.name.replace(/-/g, ' ').includes(term) ||
+            entry.number.includes(term)
     )
-
-    // Handle page change
-    const handlePageChange = useCallback(
-        (newPage: number) => {
-            setPage(newPage)
-            updateURL(search, newPage)
-        },
-        [search, updateURL]
+    const pages = Math.ceil(results.length / pageSize)
+    const page = Math.max(
+        1,
+        Math.min(pages, parseInt(params.get('page') ?? '1', 10) || 1)
     )
+    const visible = results.slice((page - 1) * pageSize, page * pageSize)
 
     return (
-        <>
-            <div className="page-layout">
-                <section className="page-panel max-w-4xl">
-                    <PageBanner path="/pokemon" />
-                    <Input
-                        type="text"
-                        placeholder={t('searchNameOrNumber')}
+        <main className="page-layout">
+            <div className="page-panel max-w-5xl">
+                <PageBanner path="/pokemon">
+                    <GuideSearch
+                        label={t('searchNameOrNumber')}
                         value={search}
-                        onValueChange={handleSearchChange}
-                        variant="bordered"
-                        color="primary"
-                        isClearable
-                        onClear={() => handleSearchChange('')}
-                        classNames={{
-                            inputWrapper:
-                                'border-2 border-zinc-900 dark:border-zinc-50 shadow-none rounded-xl bg-zinc-50 dark:bg-zinc-900',
-                        }}
+                        onChange={(value) => updateList(value, 1)}
                     />
-
-                    <DataTable
-                        columns={columns}
-                        items={items}
-                        isLoading={isLoading}
-                        emptyContent={t('pokemonNotFound')}
-                        page={page}
-                        totalPages={pages}
-                        onPageChange={handlePageChange}
-                        getRowKey={(item) => item.id}
-                        onRowClick={(item) => router.push(`/pokemon/${item.name}`)}
-                        ariaLabel="table-of-pokemon"
-                        renderCell={(item, columnKey) => {
-                            if (columnKey === 'name') {
-                                return (
-                                    <div className="flex items-center justify-center gap-2">
-                                        <div className="relative h-8 w-8">
-                                            {!item.img || !item.isLoaded ? (
-                                                <Skeleton className="h-8 w-8 rounded-full" />
-                                            ) : null}
-
-                                            {item.img && (
-                                                <Image
-                                                    src={item.img}
-                                                    alt={item.name}
-                                                    width={26}
-                                                    height={26}
-                                                    className={!item.isLoaded ? 'invisible absolute' : ''}
-                                                    onLoad={() => {
-                                                        setDataPokemon((prev) =>
-                                                            prev.map((p) =>
-                                                                p.id === item.id ? { ...p, isLoaded: true } : p
-                                                            )
-                                                        )
-                                                    }}
-                                                />
-                                            )}
-                                        </div>
-                                        <span className="capitalize">{item.name}</span>
-                                    </div>
-                                )
-                            }
-                            return getKeyValue(item, columnKey)
-                        }}
-                    />
-                </section>
+                </PageBanner>
+                {failed ? (
+                    <div role="alert">
+                        <button
+                            className="action-link"
+                            onClick={() => {
+                                setFailed(false)
+                                setAttempt((a) => a + 1)
+                            }}
+                        >
+                            {lang === 'th'
+                                ? 'โหลดไม่สำเร็จ ลองอีกครั้ง'
+                                : 'Loading failed. Try again'}
+                        </button>
+                    </div>
+                ) : !entries ? (
+                    <div aria-busy="true" className={styles.loading} />
+                ) : visible.length === 0 ? (
+                    <p role="status">{t('pokemonNotFound')}</p>
+                ) : (
+                    <ul className={styles.list}>
+                        {visible.map((entry) => (
+                            <li key={entry.name}>
+                                <Link
+                                    href={`/pokemon/${entry.name}`}
+                                    prefetch={false}
+                                >
+                                    <Portrait url={entry.url} />
+                                    <span>{entry.name.replace(/-/g, ' ')}</span>
+                                    <small>#{entry.number}</small>
+                                    <ChevronRight
+                                        size={18}
+                                        aria-hidden="true"
+                                    />
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+                <GuidePagination
+                    page={page}
+                    total={pages}
+                    onChange={(value) => updateList(search, value)}
+                />
             </div>
-        </>
+        </main>
     )
 }
