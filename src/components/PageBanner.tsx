@@ -18,8 +18,8 @@ const copy: Record<string, [string, string]> = {
         'Explore held items and their effects',
     ],
     '/calculate': [
-        'เลือกธาตุเพื่อดูจุดแข็งและจุดอ่อนทันที',
-        'Choose types to reveal strengths and weaknesses',
+        'เลือกได้ 1 หรือ 2 ธาตุ แตะซ้ำเพื่อยกเลิก',
+        'Choose one or two types. Tap again to deselect.',
     ],
     '/elements': [
         'ดูความสัมพันธ์ของทั้ง 18 ธาตุในที่เดียว',
