@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, Moon, Sun, X } from 'lucide-react'
@@ -15,6 +15,41 @@ export default function MainHeader() {
     const { theme, setTheme } = useDarkMode()
 
     const menuButton = useRef<HTMLButtonElement>(null)
+    const header = useRef<HTMLElement>(null)
+    const tool = items.find(({ path }) => pathname === path)
+    const pokemon = pathname.match(/^\/pokemon\/([a-z0-9-]+)$/i)?.[1]
+    const title = pokemon
+        ? pokemon
+              .replaceAll('-', ' ')
+              .replace(/\b\w/g, (c) => c.toUpperCase()) +
+          ' · ' +
+          t('pokelist')
+        : tool
+          ? t(tool.nameTrans)
+          : pathname === '/'
+            ? t('home.title')
+            : lang === 'th'
+              ? 'ไม่พบหน้านี้'
+              : 'Page not found'
+
+    useEffect(() => {
+        if (!menuOpen) return
+        function dismiss(event: Event) {
+            if (
+                event.target instanceof Node &&
+                !header.current?.contains(event.target)
+            ) {
+                setMenuOpen(false)
+            }
+        }
+        document.addEventListener('focusin', dismiss)
+        document.addEventListener('pointerdown', dismiss)
+        return () => {
+            document.removeEventListener('focusin', dismiss)
+            document.removeEventListener('pointerdown', dismiss)
+        }
+    }, [menuOpen])
+
     const links = items.map(({ icon: Icon, nameTrans, path }) => {
         const active = pathname === path || pathname.startsWith(path + '/')
         return (
@@ -35,6 +70,7 @@ export default function MainHeader() {
 
     return (
         <header
+            ref={header}
             className="site-header"
             onKeyDown={(event) => {
                 if (event.key === 'Escape' && menuOpen) {
@@ -43,6 +79,7 @@ export default function MainHeader() {
                 }
             }}
         >
+            <title>{title + ' | Poké Atlas'}</title>
             <div className="site-header-inner">
                 <Link
                     href="/"

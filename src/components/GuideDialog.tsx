@@ -43,7 +43,13 @@ export default function GuideDialog({
                 {(close) => (
                     <>
                         <ModalHeader>{title}</ModalHeader>
-                        <ModalBody>{children}</ModalBody>
+                        <ModalBody
+                            tabIndex={0}
+                            role="region"
+                            aria-label={t('description')}
+                        >
+                            {children}
+                        </ModalBody>
                         <ModalFooter>
                             <Button onPress={close} className="action-link">
                                 {t('close')}

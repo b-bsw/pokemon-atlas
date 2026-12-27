@@ -344,6 +344,7 @@ function Abilities({ abilities }: { abilities: PokemonData['abilities'] }) {
     const [loading, setLoading] = useState('')
     const [failed, setFailed] = useState('')
     async function show(url: string) {
+        if (loading) return
         setLoading(url)
         setFailed('')
         try {
@@ -368,7 +369,8 @@ function Abilities({ abilities }: { abilities: PokemonData['abilities'] }) {
                 {abilities.map(({ ability, is_hidden }) => (
                     <button
                         key={ability.name}
-                        disabled={!!loading}
+                        aria-disabled={!!loading}
+                        aria-busy={loading === ability.url}
                         onClick={() => show(ability.url)}
                     >
                         <span>

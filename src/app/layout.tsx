@@ -12,7 +12,6 @@ const prompt = Prompt({
 })
 
 export const metadata: Metadata = {
-    title: 'Poké Atlas | คู่มือโปเกมอนสำหรับเทรนเนอร์',
     description: 'ค้นหาโปเกมอน ท่าโจมตี ไอเทม ตารางธาตุ และคำนวณจุดแข็งจุดอ่อนในที่เดียว',
 }
 
