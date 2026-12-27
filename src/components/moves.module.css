@@ -29,13 +29,13 @@
         display: none;
     }
     .moves ul {
-        border-radius: 16px;
+        border-radius: var(--panel-radius);
         border-top: 1px solid var(--line);
     }
     .moves li button {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 16px;
         gap: 6px 8px;
-        font-size: 0.8125rem;
+        font-size: var(--font-size-compact);
     }
     .moves small {
         grid-row: 1;

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T12:26:41Z",
+  "generatedAt": "2026-12-27T17:52:09Z",
   "title": "Design System: Poké Atlas",
   "extensions": {
     "colorMeta": {
@@ -588,6 +588,36 @@
           "oklch(84% 0.0603 247.6)",
           "oklch(95% 0.0221 247.6)"
         ]
+      },
+      "brand-red": {
+        "role": "secondary",
+        "displayName": "แดงตราแบรนด์",
+        "canonical": "#ff655d",
+        "tonalRamp": [
+          "oklch(15% 0.0451 26)",
+          "oklch(26% 0.0940 26)",
+          "oklch(38% 0.1466 26)",
+          "oklch(49% 0.1880 26)",
+          "oklch(61% 0.1880 26)",
+          "oklch(72% 0.1617 26)",
+          "oklch(84% 0.0921 26)",
+          "oklch(95% 0.0338 26)"
+        ]
+      },
+      "brand-ink": {
+        "role": "neutral",
+        "displayName": "เส้นตราแบรนด์",
+        "canonical": "#26243c",
+        "tonalRamp": [
+          "oklch(15% 0.0106 281)",
+          "oklch(26% 0.0220 281)",
+          "oklch(38% 0.0343 281)",
+          "oklch(49% 0.0440 281)",
+          "oklch(61% 0.0440 281)",
+          "oklch(72% 0.0378 281)",
+          "oklch(84% 0.0216 281)",
+          "oklch(95% 0.0079 281)"
+        ]
       }
     },
     "typographyMeta": {
@@ -622,6 +652,22 @@
       "language": {
         "displayName": "ภาษา",
         "purpose": "ตัวเลือก TH และ EN"
+      },
+      "compact": {
+        "displayName": "ข้อความย่อ",
+        "purpose": "ป้ายตาราง แถบเมนูขนาดย่อและคำอธิบายสั้น"
+      },
+      "subheading": {
+        "displayName": "หัวข้อย่อย",
+        "purpose": "หัวข้อผลธาตุและทางลัดมือถือ"
+      },
+      "section": {
+        "displayName": "ชื่อส่วน",
+        "purpose": "ทางลัดจอกลางและชื่อโปเกมอนบนมือถือ"
+      },
+      "display-tablet": {
+        "displayName": "หัวเรื่องแท็บเล็ต",
+        "purpose": "ชื่อหน้าแรกบนจอกลาง"
       }
     },
     "shadows": [
@@ -683,6 +729,10 @@
       {
         "name": "compact-header",
         "value": "360px"
+      },
+      {
+        "name": "expanded-text",
+        "value": "19.9rem"
       }
     ]
   },
@@ -725,7 +775,7 @@
       "refersTo": "nav-link",
       "description": "ลิงก์เครื่องมือและหน้าปัจจุบัน",
       "html": "<nav class=\"ds-nav\" aria-label=\"เมนูหลัก\"><a href=\"/pokemon\" aria-current=\"page\"><svg width=\"17\" height=\"17\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/></svg>โปเกมอน</a><a href=\"/calculate\"><svg width=\"17\" height=\"17\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/><path d=\"M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14v4M8 18h.01M12 18h.01\"/></svg>คำนวณธาตุ</a></nav>",
-      "css": ".ds-nav{display:flex;gap:4px;flex-wrap:wrap}.ds-nav a{box-sizing:border-box;font-family:var(--font-prompt, Prompt, sans-serif);cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:42px;color:var(--muted, #645f78);text-decoration:none;border-radius:10px;font-size:.875rem;font-weight:500;line-height:1.5}.ds-nav a:hover,.ds-nav a:active,.ds-nav a[aria-current]{color:var(--action, #5846ba);background:var(--tint, #e9e6fa)}.ds-nav a:focus-visible{outline:3px solid var(--action, #5846ba);outline-offset:3px;}"
+      "css": ".ds-nav{display:flex;gap:4px;flex-wrap:wrap}.ds-nav a{box-sizing:border-box;font-family:var(--font-prompt, Prompt, sans-serif);cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:44px;color:var(--muted, #645f78);text-decoration:none;border-radius:10px;font-size:.875rem;font-weight:500;line-height:1.5}.ds-nav a:hover,.ds-nav a:active,.ds-nav a[aria-current]{color:var(--action, #5846ba);background:var(--tint, #e9e6fa)}.ds-nav a:focus-visible{outline:3px solid var(--action, #5846ba);outline-offset:3px;}"
     },
     {
       "name": "ภาษา",
@@ -733,7 +783,7 @@
       "refersTo": "language-selected",
       "description": "ระบุภาษาปัจจุบันในแถบด้านบน",
       "html": "<div role=\"group\" class=\"ds-language\" aria-label=\"สลับภาษา\"><button type=\"button\" aria-pressed=\"true\">TH</button><button type=\"button\" aria-pressed=\"false\">EN</button></div>",
-      "css": ".ds-language{display:inline-flex;gap:4px;padding:2px;border:1px solid var(--line, #d9d8e4);background:var(--paper, #f7f7fb);border-radius:11px}.ds-language button{box-sizing:border-box;font-family:var(--font-prompt, Prompt, sans-serif);cursor:pointer;touch-action:manipulation;border:0;font-size:1rem;line-height:1.5;padding:0;min-width:32px;min-height:32px;border-radius:8px;background:transparent;color:var(--muted, #645f78);font-weight:600;font-size:.75rem}.ds-language button:hover,.ds-language button:active{cursor:pointer}.ds-language button[aria-pressed=\"true\"]{color:var(--action-text, #ffffff);background:var(--action, #5846ba)}.ds-language button:focus-visible{outline:3px solid var(--action, #5846ba);outline-offset:3px;}"
+      "css": ".ds-language{display:inline-flex;gap:4px;padding:2px;border:1px solid var(--line, #d9d8e4);background:var(--paper, #f7f7fb);border-radius:12px}.ds-language button{box-sizing:border-box;font-family:var(--font-prompt, Prompt, sans-serif);cursor:pointer;touch-action:manipulation;border:0;font-size:1rem;line-height:1.5;padding:0;min-width:44px;min-height:44px;border-radius:8px;background:transparent;color:var(--muted, #645f78);font-weight:600;font-size:.75rem}.ds-language button:hover,.ds-language button:active{cursor:pointer}.ds-language button[aria-pressed=\"true\"]{color:var(--action-text, #ffffff);background:var(--action, #5846ba)}.ds-language button:focus-visible{outline:3px solid var(--action, #5846ba);outline-offset:3px;}"
     },
     {
       "name": "วิธีเรียนท่า",

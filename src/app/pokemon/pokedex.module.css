@@ -2,7 +2,7 @@
 .loading {
     background: var(--field);
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: var(--panel-radius);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -67,6 +67,6 @@
         height: 42px;
     }
     .list small {
-        font-size: 0.8125rem;
+        font-size: var(--font-size-compact);
     }
 }

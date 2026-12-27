@@ -57,22 +57,22 @@
 .results section {
     background: var(--field);
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: var(--panel-radius);
 }
 .results h2 {
     display: flex;
     gap: 10px;
     align-items: center;
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: var(--font-size-subheading);
     background: var(--lavender);
-    color: #251846;
-    border-radius: 15px 15px 0 0;
+    color: var(--lavender-ink);
+    border-radius: calc(var(--panel-radius) - 1px) calc(var(--panel-radius) - 1px) 0 0;
     padding: 16px 20px;
 }
 .results section + section h2 {
     background: var(--gold);
-    color: #2e2203;
+    color: var(--gold-ink);
 }
 .block {
     padding: 16px 20px;
@@ -86,7 +86,7 @@
     margin-bottom: 8px;
 }
 .block p {
-    font-size: 0.8125rem;
+    font-size: var(--font-size-compact);
     color: var(--muted);
     margin-top: 14px;
 }
@@ -121,7 +121,7 @@
         width: auto !important;
     }
     .actions button {
-        font-size: 0.8125rem;
+        font-size: var(--font-size-compact);
     }
     .picker {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -132,7 +132,7 @@
         min-height: 48px;
     }
     .picker button > span {
-        font-size: 0.8125rem;
+        font-size: var(--font-size-compact);
         gap: 5px;
     }
     .picker button > span > span {

@@ -12,6 +12,16 @@
     --field: white;
     --line: #d9d8e4;
     --tint: #e9e6fa;
+    --brand-ink: #26243c;
+    --brand-red: #ff655d;
+    --gold-ink: #2e2203;
+    --lavender-ink: #251846;
+    --nature-ink: #392c09;
+    --panel-radius: 16px;
+    --font-size-compact: 0.8125rem;
+    --font-size-subheading: 1.125rem;
+    --font-size-section: 1.5rem;
+    --font-size-display-tablet: 2.125rem;
     --gold: #ffe698;
     --lavender: #d8ceff;
     --background: var(--paper);
@@ -84,7 +94,7 @@ button:enabled {
     min-height: 44px;
     align-items: center;
     gap: 10px;
-    font-size: 1.125rem;
+    font-size: var(--font-size-subheading);
     letter-spacing: -0.03em;
     white-space: nowrap;
 }
@@ -93,9 +103,9 @@ button:enabled {
     place-items: center;
     width: 32px;
     aspect-ratio: 1;
-    border: 3px solid #26243c;
+    border: 3px solid var(--brand-ink);
     border-radius: 50%;
-    background: linear-gradient(#ff655d 45%, #26243c 45% 55%, white 55%);
+    background: linear-gradient(var(--brand-red) 45%, var(--brand-ink) 45% 55%, white 55%);
     transform: rotate(-16deg);
 }
 .dark .brand-mark {
@@ -106,7 +116,7 @@ button:enabled {
     height: 11px;
     background: white;
     border-radius: 50%;
-    border: 2px solid #26243c;
+    border: 2px solid var(--brand-ink);
 }
 .desktop-nav,
 .header-actions,
@@ -139,7 +149,7 @@ button:enabled {
     background: var(--paper);
     border: 1px solid var(--line);
     padding: 2px;
-    border-radius: 11px;
+    border-radius: 12px;
 }
 .language-switch button {
     min-width: 44px;
@@ -159,7 +169,7 @@ button:enabled {
     width: 44px;
     height: 44px;
     border: 1px solid var(--line);
-    border-radius: 11px;
+    border-radius: 12px;
 }
 .menu-toggle,
 .mobile-nav {
@@ -168,7 +178,7 @@ button:enabled {
 @container header (max-width: 78.125rem) {
     .nav-link {
         padding-inline: 9px;
-        font-size: 0.8125rem;
+        font-size: var(--font-size-compact);
     }
     .desktop-nav svg {
         display: none;
@@ -319,7 +329,7 @@ button:enabled {
 }
 .guide-results {
     scroll-margin-top: 16px;
-    border-radius: 16px;
+    border-radius: var(--panel-radius);
 }
 .atlas-pagination {
     align-self: center;
@@ -369,7 +379,7 @@ button:enabled {
     flex: 1;
 }
 .not-found strong {
-    font-size: 4rem;
+    font-size: 2.625rem;
     line-height: 1;
     color: var(--action);
 }
@@ -515,7 +525,7 @@ button:enabled {
     gap: 12px;
     overflow-wrap: anywhere;
     padding-right: 54px;
-    font-size: 1.375rem;
+    font-size: 1.25rem;
     text-transform: capitalize;
 }
 .guide-body {
@@ -555,7 +565,7 @@ button:enabled {
     border-radius: 14px;
 }
 .guide-facts dt {
-    font-size: 0.8125rem;
+    font-size: var(--font-size-compact);
     color: var(--muted);
 }
 .guide-facts dd {
@@ -573,7 +583,7 @@ button:enabled {
     color: var(--ink);
     border-radius: 8px;
     padding: 4px 8px;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-compact);
     text-transform: capitalize;
 }
 .guide-footer {
@@ -581,7 +591,7 @@ button:enabled {
     border-top: 1px solid var(--line);
 }
 .guide-rows {
-    border-radius: 16px;
+    border-radius: var(--panel-radius);
     border: 1px solid var(--line);
     background: var(--field);
 }
@@ -612,7 +622,7 @@ button:enabled {
 }
 .guide-rows small {
     color: var(--muted);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-compact);
 }
 @media (max-width: 680px) {
     .guide-rows button {

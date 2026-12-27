@@ -62,7 +62,7 @@
     width: 0;
     background: transparent;
     color: var(--ink);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     outline: none;
     caret-color: var(--action);
 }
@@ -125,15 +125,15 @@
     isolation: isolate;
     overflow: hidden;
     background: var(--gold);
-    color: #2e2203;
-    border-radius: 16px;
+    color: var(--gold-ink);
+    border-radius: var(--panel-radius);
     min-height: 296px;
     padding: 26px;
 }
 
 .shortcuts a + a {
     background: var(--lavender);
-    color: #251846;
+    color: var(--lavender-ink);
 }
 
 .shortcuts img {
@@ -223,14 +223,14 @@
         margin-bottom: 14px;
     }
     .heading h1 {
-        font-size: 2.125rem;
+        font-size: var(--font-size-display-tablet);
         margin-bottom: 16px;
     }
     .shortcuts a {
         padding: 20px;
     }
     .shortcuts span {
-        font-size: 1.5rem;
+        font-size: var(--font-size-section);
     }
 }
 
@@ -250,12 +250,9 @@
         width: 44px;
         height: 44px;
     }
-    .heading input {
-        font-size: 1rem;
-    }
     .examples {
         column-gap: 12px;
-        font-size: 0.8125rem;
+        font-size: var(--font-size-compact);
     }
     .shortcuts {
         gap: 10px;
@@ -273,7 +270,7 @@
         max-width: 85%;
     }
     .shortcuts span {
-        font-size: 1.125rem;
+        font-size: var(--font-size-subheading);
         max-width: 100%;
     }
     .shortcuts svg {
@@ -293,7 +290,6 @@
     }
     .home footer {
         margin-top: 28px;
-        font-size: 0.6875rem;
     }
 }
 
